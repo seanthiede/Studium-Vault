@@ -1,0 +1,22 @@
+QUIZ.index("parsons", [
+  { "file": "ch02-call-find.js", "title": "Ch. 2: find() and call() (Python)" },
+  { "file": "ch02-make-constructors.js", "title": "Ch. 2: make() and constructors (Python)" },
+  { "file": "ch06-run-tests.js", "title": "Ch. 6: run_tests() (Python)" },
+  { "file": "ch07-do-dispatch.js", "title": "Ch. 7: do() and the OPS table (Python)" },
+  { "file": "ch07-set-get-seq.js", "title": "Ch. 7: do_set, do_get and do_seq (Python)" },
+  { "file": "ch08-do-call.js", "title": "Ch. 8: do_call (Python)" },
+  { "file": "ch08-env-func.js", "title": "Ch. 8: env_get, env_set and do_func (Python)" },
+  { "file": "ch09-fake.js", "title": "Ch. 9: Fake and fake_it (Python)" },
+  { "file": "ch09-context-fake.js", "title": "Ch. 9: ContextFake (Python)" },
+  { "file": "ch09-better-cursor.js", "title": "Ch. 9: NaiveIterator and BetterCursor (Python)" },
+  { "file": "ch10-backup.js", "title": "Ch. 10: backup, copy_files and current_time (Python)" },
+  { "file": "ch10-hash-all.js", "title": "Ch. 10: hash_file and hash_all (Python)" },
+  { "file": "ch10-python-archiver.js", "title": "Ch. 10: abstract base class Archiver (Python)" },
+  { "file": "ch10-python-local-archiver.js", "title": "Ch. 10: LocalArchiver (Python)" },
+  { "file": "ch10-java-archiver.js", "title": "Ch. 10: Archiver.java (Java)" },
+  { "file": "ch10-java-local-archiver.js", "title": "Ch. 10: LocalArchiver constructor and writeManifest (Java)" },
+  { "file": "ch10-java-copy-files.js", "title": "Ch. 10: LocalArchiver.copyFiles (Java)" },
+  { "file": "ch10-java-hash-all.js", "title": "Ch. 10: FileHasher.hashAll (Java)" },
+  { "file": "ch10-java-zip-archiver.js", "title": "Ch. 10: ZIPArchiver (Java)" },
+  { "file": "ch16-save.js", "title": "Ch. 16: save() (Python)" }
+]);

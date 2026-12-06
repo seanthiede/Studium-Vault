@@ -1,0 +1,2 @@
+Chapter 2: Implementation Details
+This chapter covers the details of the implementation.

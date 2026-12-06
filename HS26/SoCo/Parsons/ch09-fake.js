@@ -1,0 +1,339 @@
+QUIZ.register({
+  "kind": "parsons",
+  "title": "Ch. 9: Fake and fake_it (Python)",
+  "chapter": "9",
+  "questions": [
+    {
+      "type": "parsons",
+      "points": 15,
+      "language": "python",
+      "prompt": "Reconstruct the mock object class `Fake` from the lecture and the helper `fake_it`, which replaces a global function with a `Fake`.",
+      "description": [
+        "the constructor creates the empty lists `calls` and `results` and then stores `func` and `value` (in this order)",
+        "calling a `Fake` with any arguments records the positional arguments; if a function was given, it calls it with these arguments, records and returns its result, otherwise it records and returns the fixed `value`",
+        "`fake_it(name, func, value)` creates a `Fake`, puts it into the global namespace under the given name and returns it"
+      ],
+      "lines": [
+        "globals()[name] = fake",
+        "def __call__(self, args, kwargs):",
+        "return self.value",
+        "if self.func is not None:",
+        "fake = Fake(func, value)",
+        "globals()[\"name\"] = fake",
+        "def __call__(self, *args, **kwargs):",
+        "return result",
+        "return fake",
+        "self.calls = []",
+        "self.func = func",
+        "class Fake:",
+        "self.results.append(result)",
+        "self.calls.append(args)",
+        "self.results = []",
+        "def fake_it(name, func=None, value=None):",
+        "result = self.func(*args)",
+        "self.value = value",
+        "self.results.append(self.value)",
+        "def __init__(self, func=None, value=None):"
+      ],
+      "solutions": [
+        [
+          [
+            12,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        [
+          [
+            12,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            1
+          ]
+        ],
+        [
+          [
+            16,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            16,
+            0
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            8,
+            3
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            15,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            18,
+            2
+          ]
+        ]
+      ],
+      "explanation": "**Distractors:** Line 2 (`__call__(self, args, kwargs)`) has no `*`/`**`, so the fake could only be called with exactly two positional arguments; the replaced `log_warning_function(message)` is called with one, which would raise a `TypeError`. `*args, **kwargs` lets the fake accept any call *(Book, Ch. 9, p. 70)*. Line 6 (`globals()[\"name\"]`) uses the string literal `\"name\"` instead of the parameter: it creates a new global variable called `name` and leaves the function we wanted to replace untouched. **Order and indentation:** `self.calls.append(args)` must come before the `if`, because both branches `return`; otherwise calls that use `func` would not be recorded. The three lines inside the `if` are at level 3: compute, record, return. The two lines after it are at level 2 and only run when no function was given (no `else` needed, because the `if` branch returns). The class and `fake_it` are independent definitions (`Fake` is only looked up when `fake_it` runs), and so are the two methods, so all four orders are accepted. *(Lecture: Week06/coding/log_warning.py, lines 15–54; `fake_it` there starts with `assert name in globals()`, left out here for length. The book version, Ch. 9, p. 70, records `[args, kwargs]`, has no `results` list and returns `self.func(*args, **kwargs)` directly; it calls the helper `fakeit`.)*"
+    }
+  ]
+});
