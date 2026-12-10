@@ -6,388 +6,388 @@ QUIZ.register({
     {
       "type": "single",
       "points": 2,
-      "prompt": "In our dictionary-based object system (`shapes_dict.py`), `c1` was created with `circle_new(\"circle1\", 20)`. Neither the class dictionary `Circle` nor `Shape` has a key `\"volume\"`. What happens when `call(c1, \"volume\")` is executed?",
+      "prompt": "In our dictionary-based object system, how does `call(obj, method_name, *args)` give the method access to the object it was called on?",
       "options": [
-        "`find` indexes `cls[\"volume\"]` directly and raises a `KeyError`.",
-        "`find` returns `None` when the parent chain ends, and `call` then fails with `TypeError: 'NoneType' object is not callable`.",
-        "`find` moves to `Shape[\"_parent\"]`, which is `None`, and raises a `TypeError` when it evaluates `\"volume\" in None`.",
-        "`call` falls back to Python's normal attribute lookup and raises `AttributeError: 'dict' object has no attribute 'volume'`.",
-        "None of the others."
+        "It stores the object in a global variable `self` before it calls the method.",
+        "It passes the object to the method as the first argument.",
+        "The method is a closure that captured the object when the object was created.",
+        "It copies the object's data into the class dictionary before the call.",
+        "None of the others"
+      ],
+      "answer": 1,
+      "explanation": "**(b)** is correct. `call` looks the method up with `find(obj[\"_class\"], method_name)` and then runs `return method(obj, *args)`: the object becomes the first parameter, which plays the role of `self` (Week 01 `shapes_dict.py`; *Book, Sec. 2.3, pp. 11–12*). \"A method is just a function that takes an object of the right kind as its first parameter (typically called `self` in Python)\" *(Book, Sec. 2.1, p. 10)*. (a) is wrong: there is no global `self`. (c) is wrong: the methods are ordinary module-level functions stored once in the class dictionary and shared by all instances; they capture nothing. (d) is wrong: the class dictionary holds only the methods plus `_classname` and `_parent`; the data stays in the object's own dictionary. (e) is wrong because (b) is correct."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "What does the Liskov Substitution Principle state?",
+      "options": [
+        "Software should be open for extension but closed for modification.",
+        "Objects of a base class must be usable wherever objects of a derived class are expected.",
+        "It should be possible to replace objects in a program with objects of derived classes without breaking the program.",
+        "A derived class may add new methods, but must never override a method of its parent.",
+        "Every class should have only one parent class, to avoid conflicts between inherited methods."
+      ],
+      "answer": 2,
+      "explanation": "**(c)** is the book's definition *(Book, Glossary, p. 315)*. In the lecture, `shapes_liskov.py` shows the violation: a `Square` derived from `Rectangle` breaks code that relies on `set_width` leaving the height unchanged. (a) is the **Open-Closed Principle** *(Book, Glossary, p. 317)*, which belongs to Ch. 16. (b) has the direction reversed: a derived object must be able to stand in for a base object, not the other way around (a base object lacks what the derived class adds). (d) is wrong: overriding is allowed as long as the contract is kept; with design by contract, a replacement may have weaker pre-conditions and stronger post-conditions, and \"Design by contract is intended to enforce this rule\" *(Book, Glossary, p. 315)*. (e) is about multiple inheritance; LSP says nothing about the number of parents."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "In testing, what is a fixture?",
+      "options": [
+        "A simplified replacement for part of a program whose behaviour is easy to control and predict",
+        "A Boolean expression that must be true at a certain point in a program",
+        "The value that the code under test is supposed to produce",
+        "The thing on which a test is run, such as the parameters of the function being tested",
+        "A test that exercises one function or feature and produces pass, fail or error"
+      ],
+      "answer": 3,
+      "explanation": "**(d)**: \"The thing on which a test is run, such as the parameters to the function being tested or the file being processed\" *(Book, Glossary, p. 312)*. \"Each test does something to a fixture (such as the number 19) and uses assertions to compare the actual result against the expected result\" *(Book, Sec. 6.1, p. 44)*. All the other options are terms from the same topic: (a) is a **mock object** *(Glossary, p. 316)*, (b) an **assertion** *(Glossary, p. 304)*, (c) the **expected result** *(Sec. 6.1, p. 44)* and (e) a **unit test** *(Glossary, p. 324)*."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "The function `do` in our interpreter is recursive. What is its base case?",
+      "options": [
+        "An expression that is a list with a single element",
+        "The operation `seq`, which ends the evaluation of a program",
+        "An integer, which evaluates to itself",
+        "A variable name, which is looked up in the environment",
+        "An operation name that is not in `OPS`"
+      ],
+      "answer": 2,
+      "explanation": "**(c)**: `do` begins with `if isinstance(expr, int): return expr`; \"integers 'evaluate' to themselves\" *(Book, Sec. 7.1, p. 52)*. Every other expression must be a list, and `do` dispatches it through `OPS` to a `do_*` function, which calls `do` again on its arguments (Week 03 `interpreter.py`). (a) is wrong: a list such as `[\"seq\"]` is still dispatched to a `do_*` function. (b) is wrong: `do_seq` calls `do` on each of its arguments and returns the last value, so it recurses. (d) is wrong: a variable is read with `[\"get\", \"name\"]`, a list handled by `do_get`; a bare string fails `assert isinstance(expr, list)`. (e) is wrong: an unknown name fails the assertion `func_name in OPS`; that is an error, not a base case."
+    },
+    {
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Which statements about the test runner and the interpreter we implemented are true?",
+      "statements": [
+        {
+          "text": "A test function that contains no `assert` at all and raises no exception counts as a pass.",
+          "answer": true,
+          "explanation": "The runner decides only by what the test raises: no exception means pass, `AssertionError` means fail, any other exception means error *(Book, Sec. 6.1, pp. 44–45)*. A test without an assertion therefore always passes, even though it checks nothing."
+        },
+        {
+          "text": "In our interpreter, a program is a JSON list in which the name of the operation is the last item.",
+          "answer": false,
+          "explanation": "The operation name is the **first** item: each expression is \"a list with the name of the operation as the first item and the values to be operated on as the other items\" *(Book, Sec. 7.1, p. 51)*. This is prefix notation, e.g. `[\"add\", 1, 2]`."
+        },
+        {
+          "text": "`OPS` is built by introspection: every global whose name starts with `do_` is registered under its name without that prefix.",
+          "answer": true,
+          "explanation": "`get_ops()` loops over `globals()` and keeps every entry whose name starts with `\"do_\"`, storing it under the name with the prefix removed (`\"do_add\"` → `\"add\"`) *(Book, Sec. 7.3, pp. 55–56)*."
+        },
+        {
+          "text": "Our interpreter is a compiler, because it translates the whole program into instructions before running any of it.",
+          "answer": false,
+          "explanation": "\"A compiler translates a program into runnable instructions before the program runs, while an interpreter generates instructions on the fly as the program is running\" *(Book, Ch. 7 box \"Two Ways to Run Code\", p. 51)*. Our `do` evaluates each expression as it reaches it, so it is an interpreter."
+        }
+      ]
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "What is a closure?",
+      "options": [
+        "A function without a name, such as a `lambda` expression",
+        "A section of the call stack that records the details of a single function call",
+        "A record that stores a function together with the environment in which it was defined",
+        "A function that is applied to another function when that function is defined, to change its behaviour",
+        "None of the others"
+      ],
+      "answer": 2,
+      "explanation": "**(c)**: \"A record that stores a function and its environment so that variables that were in scope when the function was defined can still be accessed from within the function even if they are no longer visible to other parts of the program\" *(Book, Glossary, p. 307)*. Example: `cumulative_mean` from Week 04 keeps its `data` list alive inside the returned function. (a) is an **anonymous function** *(Glossary, p. 303)*. (b) is a **stack frame** *(Glossary, p. 321)*. (d) is a **decorator** *(Glossary, p. 309)*. Decorators are often built from closures, but they are not the same thing. (e) is wrong because (c) is correct."
+    },
+    {
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Which statements about functions and scoping in our interpreter and in Python are true?",
+      "statements": [
+        {
+          "text": "In our interpreter, a call pushes a new dictionary onto the list `envs`, and this dictionary is removed again after the function body has been evaluated.",
+          "answer": true,
+          "explanation": "`do_call` builds a frame from the parameters and the argument values, appends it to `envs`, evaluates the body with `do`, then pops it. These are steps 3–5 of the book's six steps of a call *(Book, Sec. 8.2, pp. 60–62)*."
+        },
+        {
+          "text": "Our interpreter evaluates the arguments of a call only when the function body needs their values (lazy evaluation).",
+          "answer": false,
+          "explanation": "It is **eager**: `values = [do(envs, a) for a in args[1:]]` runs before the new frame is pushed. \"Evaluating a function's arguments before we run it is called eager evaluation\" *(Book, Sec. 8.2 box \"Eager and Lazy\", p. 60)*."
+        },
+        {
+          "text": "Python uses dynamic scoping, and this is what makes closures possible.",
+          "answer": false,
+          "explanation": "Python uses **lexical** scoping; our interpreter is the one with dynamic scoping. \"Most programming languages used lexical scoping, which figures out what a variable name refers to based on the structure of the program text\" *(Book, Sec. 8.2, p. 61)*. Closures depend on lexical scoping: the inner function sees the variables of the function it is **written** in *(Book, Sec. 8.3, pp. 62–63)*."
+        },
+        {
+          "text": "An inner function that only appends to a list from its enclosing function does not need `nonlocal`.",
+          "answer": true,
+          "explanation": "`nonlocal` is only needed to **rebind** a name of the enclosing function. `data.append(value)` changes the list object without rebinding `data`, which is why the lecture's `cumulative_mean` works without `nonlocal` (Week 04, slides 6–7)."
+        }
+      ]
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "In Python's iterator protocol, how does `__next__` tell the `for` loop that there are no more values?",
+      "options": [
+        "It returns `None`.",
+        "It returns `False`.",
+        "It raises `IndexError`.",
+        "It raises `StopIteration`.",
+        "It calls `__exit__` on the iterator."
+      ],
+      "answer": 3,
+      "explanation": "**(d)**: the iterator's `__next__` returns the next value, or raises `StopIteration` when there is none left; the `for` loop catches that exception and ends *(Book, Sec. 9.4, p. 76)*. (a) and (b) are wrong: `None` and `False` are ordinary values, so the loop would hand them to the body and continue. (c) is wrong: in the lecture's `Stack`, `pop` raises `IndexError` when the stack is empty, and `__next__` has to turn it into `StopIteration`; an `IndexError` would escape and crash the loop. (e) is wrong: `__exit__` belongs to the context manager protocol (`with`), not to iteration *(Book, Sec. 9.2, p. 73)*."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "What does it mean when `@wrap` is written in front of `def original(...)`?",
+      "options": [
+        "`original = wrap(original)` is executed once, right after `original` has been defined.",
+        "`wrap(original)` is called again every time `original` is called.",
+        "`wrap = original(wrap)` is executed when the module is loaded.",
+        "`original` is registered in the `OPS` table under the name `wrap`.",
+        "`wrap` is only used when `original` raises an exception."
+      ],
+      "answer": 0,
+      "explanation": "**(a)**: Python has \"built-in support\" for wrapping: \"We define the decorator function that does the wrapping as before, but then use `@wrap` to apply it rather than `name = wrap(name)`\" *(Book, Sec. 9.3, p. 75)*. A decorator is applied \"when function B is being defined\" *(Book, Glossary, p. 309)*. (b) is wrong: `wrap` runs only once; what runs on every call is the inner function that `wrap` returned. (c) reverses the roles. (d) mixes in the interpreter's `OPS` table from Ch. 7. (e) is made up."
+    },
+    {
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Which statements about protocols in Python are true?",
+      "statements": [
+        {
+          "text": "`__exit__` is also called when an exception is raised inside the `with` block.",
+          "answer": true,
+          "explanation": "\"`__exit__` will always be called with three values that tell it whether an exception occurred, and if so, what the exception was\" *(Book, Sec. 9.2, p. 73)*. This is what makes context managers suitable for clean-up, such as `ContextFake` restoring the original function."
+        },
+        {
+          "text": "The variable after `as` in `with C() as x:` is always the object created by `C()`.",
+          "answer": false,
+          "explanation": "`x` is bound to the **return value of `__enter__`** *(Book, Sec. 9.2, pp. 72–73)*. Our `ContextFake.__enter__` returns `self`, and so does a file object, which is why it often looks like the constructed object; an `__enter__` that returns nothing binds `None`."
+        },
+        {
+          "text": "A mock object is a simplified replacement for part of a program whose behaviour is easy to control and predict.",
+          "answer": true,
+          "explanation": "This is the book's definition; mocks are used in unit tests \"to simulate databases, web services, and other complex systems\" *(Book, Glossary, p. 316; Sec. 9.1, p. 69)*."
+        },
+        {
+          "text": "If `__iter__` returns `self`, two nested loops over the same object each keep their own position.",
+          "answer": false,
+          "explanation": "Both loops then share the **one** position stored in the object, so the inner loop disturbs the outer one: \"we only have one pair of variables … to store the current location, but two loops trying to use them\" *(Book, Sec. 9.4, p. 77)*. The fix is an `__iter__` that returns a new cursor object for each loop (`BetterCursor`)."
+        }
+      ]
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "In our file archiver, under which name is the backup copy of a file stored?",
+      "options": [
+        "`<hash>.bck`, directly in the backup directory",
+        "`<original file name>.bck`, in a subfolder named after the backup's timestamp",
+        "`<timestamp>.csv`, directly in the backup directory",
+        "`<hash>/<original file name>`",
+        "None of the others"
+      ],
+      "answer": 0,
+      "explanation": "**(a)**: the copy is named after the hash of its content, so identical content is stored only once and renaming a file adds nothing. \"We do not need subfolders (they are in the file name)\" (Week 07 slides 7–8; `backup.py`; *Book, Sec. 10.3, p. 86*). This meets the requirement to store \"any particular version of a file only once\" *(Book, p. 81)*. (b) is the wasteful snapshot approach that the lecture rejects. (c) is the name of the **manifest**, not of a copy. (d) is wrong: there are no subfolders, and the original name is kept only in the manifest. (e) is wrong because (a) is correct."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "Our abstract Java class `Archiver` defines `backup()`, which calls the abstract methods `writeManifest` and `copyFiles`; `LocalArchiver` implements them. Which design pattern is this?",
+      "options": [
+        "Iterator pattern",
+        "Decorator",
+        "Template Method pattern",
+        "Open-Closed Principle",
+        "None of the others"
+      ],
+      "answer": 2,
+      "explanation": "**(c)**: \"A design pattern in which a parent class defines an overall sequence of operations by calling abstract methods that child classes must then implement\" *(Book, Glossary, p. 322)*. `backup()` fixes the steps; the subclasses decide how to write the manifest and copy the files (Weeks 08–09; *Book, Sec. 10.4, pp. 86–87*). (a) hides different data structures behind loops *(Glossary, p. 314)*. (b) wraps one function with another *(Sec. 9.3)*. (d) is a design **rule**, not a pattern (Ch. 16). Template Method helps to follow it, but it is not the name of this structure. (e) is wrong because (c) is correct."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "What happens to the `assert` statements in our Java archiver (e.g. in `Main`) when we start it with `java archiver.Main src backup`?",
+      "options": [
+        "They are checked, just like Python's `assert`.",
+        "The code does not compile, because `AssertionError` is a checked exception that must be declared.",
+        "They are skipped, because Java only checks assertions when the JVM is started with `-ea`.",
+        "They are checked by `javac` at compile time instead of at runtime.",
+        "None of the others"
+      ],
+      "answer": 2,
+      "explanation": "**(c)**: Java assertions are disabled by default; only `java -ea archiver.Main ...` (\"enable assertions\") runs them (Week 08). (a) is wrong: Python's `assert` is on by default, Java's is not. (b) is wrong: `AssertionError` is an `Error`, i.e. **unchecked**, so it never has to be declared. (d) is wrong: the conditions depend on runtime values such as `args.length` and can only be evaluated when the program runs. (e) is wrong because (c) is correct."
+    },
+    {
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Which statements about Python and Java, as compared in the lecture, are true?",
+      "statements": [
+        {
+          "text": "Java checks types when the code is compiled; Python checks types while the program runs.",
+          "answer": true,
+          "explanation": "Static typing: \"the types of values are checked as code is being compiled\"; dynamic typing: \"types are checked as the program is running\" *(Book, Glossary, pp. 322, 310)*; Week 08, slide 4."
+        },
+        {
+          "text": "Python type hints such as `def backup(src: Path) -> None` are checked when the program runs and raise a `TypeError` if they are violated.",
+          "answer": false,
+          "explanation": "Type annotations are \"optional and unchecked\" (Week 08, slide 4). Python ignores them at runtime; only external tools such as type checkers and IDEs use them. A type hint is \"a compromise between static typing and dynamic typing\" *(Book, Glossary, p. 324)*."
+        },
+        {
+          "text": "A method that calls `Files.copy`, which can throw the checked exception `IOException`, must catch it or declare it with `throws`; otherwise the code does not compile.",
+          "answer": true,
+          "explanation": "This is the rule for checked exceptions (Week 08, slide 5). That is why `LocalArchiver` wraps `Files.copy` and `FileWriter` in `try { ... } catch (IOException e)`."
+        },
+        {
+          "text": "`@Override` changes which method is executed at runtime.",
+          "answer": false,
+          "explanation": "`@Override` only asks the compiler to check that the method really overrides a superclass method (a typo becomes a compile error). Dynamic dispatch picks the subclass method with or without the annotation (Week 08)."
+        }
+      ]
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "In our persistence framework (`persistence.py`), `save` checks `isinstance(thing, bool)` before `isinstance(thing, int)`. Why?",
+      "options": [
+        "Because `isinstance(True, int)` is `False`, so Booleans would otherwise not be saved at all.",
+        "Because `int` is a subclass of `bool`.",
+        "Because Booleans are written in binary and integers as text.",
+        "The order does not matter; checking `bool` first only makes the file easier to read.",
+        "None of the others"
       ],
       "answer": 4,
-      "explanation": "**None of the others** is correct. `find` loops `while cls is not None`: `\"volume\" in Circle` is false → `cls = Circle[\"_parent\"]` = `Shape`; `\"volume\" in Shape` is false → `cls = Shape[\"_parent\"]` = `None`; the loop condition is now false, so the loop ends **before** anything is done with `None`, and `find` raises `NotImplementedError(\"volume\")` (Week01 `shapes_dict.py`; Book, Sec. 2.4, p. 13, where the message is literally `\"method_name\"`). (a) is wrong: `find` checks `method_name in cls` before indexing. (b) is wrong: `find` never returns `None`, it raises. (c) is wrong: the `while` condition stops before `in` is applied to `None`. (d) is wrong: `call` only uses `find` on the dictionaries; there is no fallback to Python attributes."
+      "explanation": "**None of the others** is correct. The real reason: `bool` is a subclass of `int`, so `isinstance(True, int)` is `True`. With the `int` check first, `True` would be saved as `int:True`, and loading would fail on `int(\"True\")` *(Book, Sec. 16.1, p. 146)*. (a) states the opposite fact. (b) swaps parent and child class. (c) is wrong: every line of the format is text, `type:value`. (d) is wrong: the order decides which branch catches `True`."
+    },
+    {
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Which statements about object persistence are true?",
+      "statements": [
+        {
+          "text": "In our framework, `load` turns the value of a `bool:` line into a Boolean with `bool(value)`.",
+          "answer": false,
+          "explanation": "It uses the lookup table `{\"True\": True, \"False\": False}`, because `bool(\"False\")` is `True`: every non-empty string is truthy (Week 09 `persistence.py`)."
+        },
+        {
+          "text": "`pickle` saves objects in a Python-specific way, while `json` saves some kinds of data as text that has become a cross-language standard.",
+          "answer": true,
+          "explanation": "\"`pickle` … saves objects in a Python-specific way, while the `json` module saves some kinds of data as text formatted like JavaScript objects. As odd as it may seem, this has become a cross-language standard\" *(Book, Ch. 16, p. 145)*."
+        },
+        {
+          "text": "Saving class definitions together with the objects' values is the most powerful way to handle user-defined types, but also the riskiest.",
+          "answer": true,
+          "explanation": "\"This choice is the most powerful, but it is also the hardest to implement, particularly across languages. It is also the riskiest\" *(Book, Ch. 16, p. 145)*. Loading data could then run code from somebody else."
+        },
+        {
+          "text": "In the OCP version of our framework (`persistence_ocp.py`), supporting a new type requires adding a branch to the `if`/`elif` chain in `save`.",
+          "answer": false,
+          "explanation": "There is no such chain any more. `save` builds the method name `\"save_\" + type(thing).__name__` and calls it with `getattr`, so a new type only needs a new `save_<type>`/`load_<type>` method, e.g. in a subclass. `save` itself stays closed for modification *(Book, Sec. 16.2, p. 148)*."
+        }
+      ]
     },
     {
       "type": "single",
       "points": 2,
-      "prompt": "In the extended object system with constructors (Book Sec. 2.4; Week02 `shapes_dict_constructor.py`), `square_new` is written as `return make(Shape, name) | {\"side\": side, \"_class\": Square}`. Why does the new object end up with `\"_class\"` referring to `Square` and not to `Shape`?",
+      "prompt": "In our `pack_string` function, what is written in front of the bytes of the string?",
       "options": [
-        "`make` always overwrites `\"_class\"` with the class dictionary that was passed to it last.",
-        "With the dictionary union operator `|`, a key that appears in both operands takes the value of the **right** operand.",
-        "`shape_new` does not set `\"_class\"` at all; only the child constructor sets it.",
-        "`find` corrects the `\"_class\"` entry the first time a method is called on the object.",
-        "`|` collects both values in a list `[Shape, Square]`, and `call` always uses the last element."
-      ],
-      "answer": 1,
-      "explanation": "`make(Shape, name)` calls `shape_new(name)`, which returns `{\"name\": name, \"_class\": Shape}` (the **upcall** to the parent constructor). The union `a | b` builds a new dict in which keys of the right operand win, so `\"_class\": Square` replaces `\"_class\": Shape` *(Book, Sec. 2.4, pp. 14–15)*. (a) `make` only does `cls[\"_new\"](*args)`, it changes nothing. (c) `shape_new` does set `\"_class\": Shape`. (d) `find` only reads class dictionaries. (e) `|` on dicts never builds lists."
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "Our test runner `run_tests` (Week02 `test_func_manual.py`) loops over `globals().items()`, skips names that do not start with `\"test_\"`, calls `test()` inside `try`, and has `except AssertionError` before `except Exception`. The module also contains the global variable `test_data = [1, 2, 3]`. What does the runner do with `test_data`?",
-      "options": [
-        "It counts it as **pass**, because no assertion fails.",
-        "It counts it as **fail**, because calling a list raises an `AssertionError`.",
-        "It counts it as **error**, because calling a list raises a `TypeError`, which is caught by `except Exception`.",
-        "It skips it, because `run_tests` only calls objects for which `callable()` is true.",
-        "It crashes, because a `TypeError` is not caught by either `except` clause."
-      ],
-      "answer": 2,
-      "explanation": "The runner selects by **name only**, so `test_data` is \"called\": `[1, 2, 3]()` raises `TypeError: 'list' object is not callable`. That is not an `AssertionError`, so it reaches `except Exception` → `results[\"error\"] += 1`. This is the book's exercise \"Finding Functions\": it is safer to check `callable` *(Book, Sec. 6.4, pp. 49–50)*. (a) `results[\"pass\"] += 1` is never reached because `test()` raises. (b) Only `assert` raises `AssertionError`. (d) Our runner has no `callable` check. (e) `TypeError` is a subclass of `Exception`, so it is caught."
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "Our interpreter of Week 03 (with `env`, `OPS` built by `get_ops`, and `do_abs` delegating to `func.absolute_value`) runs the program `[\"seq\", [\"set\", \"a\", 0], [\"abs\", [\"get\", \"a\"]]]`. What does `main` print as the result?",
-      "options": [
-        "`0`",
-        "`AssertionError: Unknown variable: a`, because the `set` inside `seq` writes into a separate environment.",
-        "`None`",
-        "`NotImplementedError`, because `abs` is only supported for non-zero values in our DSL.",
-        "`TypeError`, because `do_abs` passes the unevaluated list `[\"get\", \"a\"]` to `absolute_value`."
-      ],
-      "answer": 2,
-      "explanation": "`do_seq` evaluates both items with the **same** `env`, so `set` stores `a = 0` and `get` finds it. `do_abs` evaluates its argument with `do(env, args[0])` → `0` and calls `func.absolute_value(0)`. That function only has `if x > 0` and `if x < 0` branches, so for `0` it ends without `return` and gives **`None`** (the deliberate bug from Week 02, still present in Week 03). `do_seq` returns the last value, and `main` prints `None`. (b) There is only one environment in Week 03. (d) No such check exists. (e) Since Week 03, every argument is evaluated with `do` first (that is what makes nesting work)."
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "Ch. 7 replaces the growing `if` chain in `do` with a lookup table that is built by introspection (every global name starting with `do_`). How does the book judge this design compared with a hand-written table such as `{\"abs\": do_abs, \"add\": do_add, ...}`?",
-      "options": [
-        "Introspection is faster, because `globals()` is cached while a dictionary literal is rebuilt on every lookup.",
-        "The hand-written table is more reliable, because Python reports a duplicated key in a dictionary literal as an error.",
-        "Introspection only works if every `do_*` function has a **different** signature, so that `do` can tell them apart.",
-        "Introspection is more reliable than a hand-written table, but harder to understand: to see which operations exist, one has to search the source file(s).",
-        "None of the others."
+        "The number of characters in the string, as a 4-byte integer",
+        "The type name and the length, separated by `:`",
+        "Nothing; the end of the string is marked by a null byte instead",
+        "The number of bytes of the UTF-8 encoded string, as a 4-byte integer",
+        "The name of the encoding, followed by a null byte"
       ],
       "answer": 3,
-      "explanation": "The book: \"introspection is more reliable than a hand-written lookup table but is harder to understand\"; an explicit table shows exactly which operations exist, while with introspection \"we have to search through the source file (or possibly several files) to find all the available operations, but we can write `do` once and never worry about it again\" *(Book, Sec. 7.3, p. 56)*. (a) Speed is not the argument, and `OPS` is built once in both cases. (b) Python silently keeps the last value for a duplicated key; that is exactly why the book asks \"can you see if any of the instruction names are accidentally duplicated?\" (p. 55). (c) The opposite: all `do_*` functions must have **the same** signature `(env, args)` so that `do` can call any of them (p. 56)."
+      "explanation": "**(d)**: `as_bytes = bytes(as_string, \"utf-8\")`, `header = pack(\"i\", len(as_bytes))`, then the body `pack(f\"{len(as_bytes)}s\", as_bytes)`. \"The trick is to save the size along with the data. If we always use exactly the same number of bytes to store the size, we can read it back safely\" *(Book, Sec. 17.4, p. 162)*. (a) is the trap: for text like `\"grüezi\"` the number of characters (6) differs from the number of bytes (7), and `unpack_string` needs the bytes. (b) is the **text** format of our persistence framework (Ch. 16). (c) is how C stores strings, not our format. (e) is made up: the encoding is always UTF-8 and is not stored."
+    },
+    {
+      "type": "kprim",
+      "points": 2,
+      "prompt": "Which statements about character encodings and integers are true?",
+      "statements": [
+        {
+          "text": "ASCII uses the codes 0–127; the ANSI standard defined characters for the codes 128–255.",
+          "answer": true,
+          "explanation": "ASCII covers 0–127 (0–31 are control codes); ANSI is \"an extension of ASCII that standardized the characters represented by the codes 128 to 255\" *(Book, Sec. 17.3, p. 157; Glossary, p. 303)*."
+        },
+        {
+          "text": "A Unicode code point also determines how many bytes a character occupies in memory.",
+          "answer": false,
+          "explanation": "A code point is only \"a number that uniquely identifies a character\" *(Book, Glossary, p. 307)*. How it is stored is defined by separate encodings such as UTF-8 (1–4 bytes) or UTF-32 (always 4 bytes) *(Book, p. 158)*."
+        },
+        {
+          "text": "Shifting an integer one bit to the left multiplies it by 2.",
+          "answer": true,
+          "explanation": "Each bit moves to the next higher power of two: `0110` (6) `<< 1` gives `1100` (12) *(Book, p. 157)*."
+        },
+        {
+          "text": "Sign and magnitude is preferred over two's complement because it has only one representation of zero.",
+          "answer": false,
+          "explanation": "It is the other way round: sign and magnitude \"gives us two zeroes, one positive and one negative\", and it needs more complicated hardware, which is why programs use two's complement *(Book, Sec. 17.1, p. 155)*."
+        }
+      ]
     },
     {
       "type": "single",
       "points": 2,
-      "prompt": "In our interpreter with user-defined functions (Week 04: `envs` is a list of dicts, helpers `env_set` and `env_get`), the program first executes `[\"set\", \"a\", 1]` at top level and then calls a function whose body is `[\"set\", \"a\", 99]`. Where is the value `99` stored?",
+      "prompt": "Why does the constructor of our `DictDatabase` take a key function such as `BasicRec.key`?",
       "options": [
-        "In the newest frame `envs[-1]`, i.e. the called function's own frame; it is discarded by `envs.pop()`, so `[\"get\", \"a\"]` after the call still gives `1`.",
-        "In the global frame `envs[0]`, because `env_set` first searches all frames from newest to oldest for an existing `a` (dynamic scoping).",
-        "In the dictionary `local_env`, which `do_call` keeps outside of `envs` so that the caller's variables cannot be changed.",
-        "Nowhere: `do_set` raises an `AssertionError`, because a variable that already exists may not be redefined inside a function body.",
-        "None of the others."
+        "To compute the key of each added record, so that the database is not tied to one kind of record",
+        "To compute the hash that is used as the name of the database file",
+        "To sort the records before they are written to the file",
+        "To convert a record into bytes before it is saved",
+        "None of the others"
       ],
       "answer": 0,
-      "explanation": "`env_set(envs, name, value)` simply does `envs[-1][name] = value`: it always writes into the **top** frame. Inside a function body that is the frame `do_call` pushed, so `a = 99` is a local variable that disappears with `envs.pop()` (checked in the L04 note: the program ends with `1`). (b) mixes up the two helpers: only `env_get` searches all frames (newest → oldest). (c) `local_env` **is** the frame that `do_call` appends to `envs`. (d) There is no such check; `set` overwrites freely. *(Lecture code Week04 `interpreter.py`; Book, Sec. 8.2, pp. 60–61)*"
-    },
-    {
-      "type": "kprim",
-      "points": 2,
-      "prompt": "Which statements about scoping and function calls in our Week 04 interpreter and in Python are true?",
-      "statements": [
-        {
-          "text": "In our interpreter, `env_get` looks up a name by searching all frames in `envs` from the newest to the oldest, i.e. our interpreter uses dynamic scoping.",
-          "answer": true,
-          "explanation": "`for env in reversed(envs): if name in env: return env[name]`. \"Searching through all active stack frames for a variable is called dynamic scoping\" *(Book, Sec. 8.2 box \"Scoping Rules\", p. 61)*."
-        },
-        {
-          "text": "In our interpreter, the value created by `do_func` also stores the environment in which the function was defined, so functions in our little language are closures.",
-          "answer": false,
-          "explanation": "`do_func` returns only `[\"func\", params, body]` and ignores `envs`. Nothing about the defining environment is kept, so our language has no closures; with dynamic scoping a body sees the **caller's** frames instead *(Book, Sec. 8.2, p. 61)*."
-        },
-        {
-          "text": "In `do_call`, all argument expressions are evaluated in the caller's environment before the new frame is pushed (eager evaluation).",
-          "answer": true,
-          "explanation": "`values = [do(envs, a) for a in args[1:]]` runs before `envs.append(local_env)`. \"Evaluating a function's arguments before we run it is called eager evaluation\" *(Book, Sec. 8.2 box \"Eager and Lazy\", p. 60)*."
-        },
-        {
-          "text": "Like our interpreter, Python uses dynamic scoping: a nested function looks up a free variable in the frame of the function that **called** it before looking at the global scope.",
-          "answer": false,
-          "explanation": "Python uses **lexical** scoping (LEGB): the enclosing scope is the function the code is **written** in, not the caller. \"Most programming languages use lexical scoping instead of dynamic scoping because the latter is less predictable\" *(Book, Glossary, p. 315; Sec. 8.2, p. 61)*. This is what makes closures possible *(Book, Sec. 8.3, pp. 62–63)*."
-        }
-      ]
+      "explanation": "**(a)**: \"we have to provide a function that takes a record and returns its key. We store that function in the `Database` object for later use\" *(Book, Sec. 18.1, p. 165)*. `add` calls it to find the dictionary key. The database is responsible for **where** records are stored; the record class decides what its key is and how it becomes bytes (Week 11 `database.py`). (b) mixes in the archiver of Ch. 10. (c) is wrong: nothing is sorted. (d) is the job of the record's `pack_to_file`, which `FileBackedDatabase` calls through the record class. (e) is wrong because (a) is correct."
     },
     {
       "type": "single",
       "points": 2,
-      "prompt": "`context_manager.py` (Week 06) defines a class whose `__enter__` method only prints `\"Entering the with body\"` and has no `return` statement. What is bound to `manager` in `with ContextManager() as manager:`?",
+      "prompt": "What does `add(record)` do in our `FileBackedDatabase`?",
       "options": [
-        "The `ContextManager` object, because `as` always binds the object that was created in the `with` line.",
-        "The return value of `__init__`.",
-        "The tuple `(exc_type, exc_val, exc_tb)` that will later be passed to `__exit__`.",
-        "`None`, because `as` binds the return value of `__enter__`.",
-        "None of the others."
-      ],
-      "answer": 3,
-      "explanation": "Python calls the constructor, then calls `__enter__` \"and assign[s] the result to the variable\" after `as` *(Book, Sec. 9.2, p. 72)*. A method without `return` returns `None`. That is why `ContextFake.__enter__` and file objects end with `return self`. (a) is the common misconception. (b) `__init__` always returns `None` and its result is not used by `with`. (c) The three exception values are passed to `__exit__` only."
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "`Collection` in `iterator.py` (Week 06) is its own iterator: `__iter__` sets `self._position = 0` and returns `self`; `__next__` returns `self.elements[self._position]` and advances, or raises `StopIteration` at the end. `c` contains `\"alice\"`, `\"bob\"`, `\"john\"`. What does this code print?\n```python\nfor a in c:\n    for b in c:\n        print(a, b)\n```",
-      "options": [
-        "All 9 pairs, from `alice alice` to `john john`.",
-        "3 lines: `alice alice`, `alice bob`, `alice john`.",
-        "3 lines: `alice alice`, `bob bob`, `john john`.",
-        "Nothing; a `StopIteration` exception ends the program.",
-        "It never ends, because the inner loop resets the position for the outer loop again and again."
-      ],
-      "answer": 1,
-      "explanation": "Both loops use the **same** object and therefore one shared `_position`. Outer `__next__` → `alice` (position 1). The inner loop's `__iter__` resets the position to 0 and runs it to the end (`alice`, `bob`, `john`). The outer loop's next `__next__` finds position 3 and raises `StopIteration`, which simply ends the loop. This is the book's argument for a separate cursor object per loop: \"we only have one pair of variables … to store the current location, but two loops trying to use them\" *(Book, Sec. 9.4, p. 77)*. (d) `StopIteration` is the normal end signal that `for` handles. (e) The outer loop does not restart; it just sees the exhausted position."
-    },
-    {
-      "type": "kprim",
-      "points": 2,
-      "prompt": "Which statements about mock objects, iterators and decorators (Ch. 9 and the Week 04/06 code) are true?",
-      "statements": [
-        {
-          "text": "Our lecture `Fake.__call__(self, *args, **kwargs)` records the positional and the keyword arguments of every call in `self.calls`.",
-          "answer": false,
-          "explanation": "The lecture version only does `self.calls.append(args)`; `kwargs` is accepted but neither recorded nor forwarded (`self.func(*args)`). The **book's** `Fake` records `[args, kwargs]` and forwards `**kwargs` *(Book, Sec. 9.1, p. 70)*."
-        },
-        {
-          "text": "In `stack.py`, `__next__` catches the `IndexError` that `list.pop()` raises on an empty list and raises `StopIteration` instead, so that a `for` loop over the stack ends normally.",
-          "answer": true,
-          "explanation": "The iterator protocol requires `__next__` to raise `StopIteration` when there are no more values *(Book, Sec. 9.4, p. 76)*; `Stack.__next__` translates the `IndexError` into exactly that."
-        },
-        {
-          "text": "A decorator that takes parameters, such as `@wrap(\"label\")`, needs a function inside a function inside a function, because Python calls a decorator with exactly one argument: the function being decorated.",
-          "answer": true,
-          "explanation": "\"a Python decorator must take exactly one argument, which must be the function we want to decorate. The solution is to define a function inside a function inside yet another function\" *(Book, Sec. 9.3, p. 75)*."
-        },
-        {
-          "text": "After a test has called `fake_it(\"log_warning_function\", value=22)`, the original function is put back automatically when the test function returns.",
-          "answer": false,
-          "explanation": "`fake_it` overwrites `globals()[name]` and keeps no reference to the original. Later tests see the last fake (\"any test that doesn't replace `adder` will use whatever mock object was last put in place\", *Book, Sec. 9.2, p. 72*); only `ContextFake` restores the original in `__exit__`."
-        }
-      ]
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "In our Python archiver (`backup.py`, Week 07), where and under which name is the backup copy of a source file stored?",
-      "options": [
-        "Directly in the backup directory as `<hash>.bck`, where `<hash>` is the first 16 hex digits of the SHA-256 of the file's bytes; the file is only copied if a file with this name does not exist yet.",
-        "In a subfolder of the backup directory named after the timestamp of the backup, under its original relative path.",
-        "Directly in the backup directory as `<timestamp>-<filename>.bck`, so that every backup has its own copy of every file.",
-        "Directly in the backup directory as `<hash>.bck`, where `<hash>` is the full 64-digit SHA-256; an existing file with this name is overwritten so that it always holds the newest version.",
-        "None of the others."
-      ],
-      "answer": 0,
-      "explanation": "`copy_files` builds `Path(backup_dir, f\"{hashcode}.bck\")` and copies only `if not backup_file_path.exists()`; `hash_file` uses `sha256(data).hexdigest()[:HASH_LEN]` with `HASH_LEN = 16`. Same content ⇒ same name ⇒ stored once, and renaming a file costs nothing *(Book, Sec. 10.1, p. 82; slide 7)*. (b) is the wasteful snapshot approach of slides 3–4. (c) would store unchanged files again and again. (d) is almost right but has two wrong details: the hash is truncated to 16 digits (the book warns that this raises the odds of collision), and existing files are skipped, not overwritten (same hash = same content anyway)."
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "In Week 08, our Java `FileHasher.hashAll` was still a stub that returned `null`. `LocalArchiver.writeManifest` creates a `FileWriter`, writes the header line, loops over the manifest with an enhanced `for` loop, and calls `writer.close()` as the last statement of a `try` block that has `catch (IOException e)`. What happened when `Main` was run with an existing source directory and a new backup directory?",
-      "options": [
-        "The `catch (IOException e)` block caught the exception and printed its stack trace; the program then went on and called `copyFiles`.",
-        "A `NullPointerException` stopped the program; the manifest file `<timestamp>.csv` existed but was empty, because the header was still in the writer's buffer and `close()` was never reached.",
-        "The enhanced `for` loop over `null` ran zero times, so the manifest file contained exactly the header line `filename,hashcode`.",
-        "The compiler rejected `writeManifest`, because the parameter `manifest` might be `null`.",
-        "None of the others."
-      ],
-      "answer": 1,
-      "explanation": "An enhanced `for` over `null` throws a `NullPointerException`. It is **unchecked** and not an `IOException`, so the `catch` does not handle it and the program ends. `new FileWriter(...)` had already created the file, but the written header was only in the buffer; since the exception skipped `writer.close()`, nothing was flushed and the file stayed empty (checked in the L08 note). Try-with-resources (`try (FileWriter writer = ...)`) would have closed the writer in any case, like Python's `with`. (a) `NullPointerException` is not a subclass of `IOException`. (c) Java does not treat `null` as an empty collection. (d) The Java compiler does not check for possible `null` values."
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "Our Java `Main` begins with `assert args.length == 2 : \"Usage: ...\";` followed by `String sourceFolder = args[0];`. What happens when it is started as `java archiver.Main` without any arguments and without further options?",
-      "options": [
-        "An `ArrayIndexOutOfBoundsException` at `args[0]`, because Java assertions are disabled unless the JVM is started with `-ea`.",
-        "An `AssertionError` with the message `Usage: ...`, because Java, like Python, checks assertions by default.",
-        "A `NullPointerException`, because `args` is `null` when no arguments are given.",
-        "The program does not compile, because an `assert` statement must be placed inside a `try` block.",
-        "None of the others."
-      ],
-      "answer": 0,
-      "explanation": "Java skips all `assert` statements unless they are enabled with `java -ea`; Python's `assert` is on by default (only `python -O` removes it). So the check is skipped and `args[0]` on an empty array throws `ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0` (checked in the L08 note; with `-ea` the `AssertionError` with the usage message appears). (c) `args` is an empty array, never `null`. (d) `assert` can stand anywhere; `AssertionError` is unchecked."
-    },
-    {
-      "type": "kprim",
-      "points": 2,
-      "prompt": "Which statements about the Python and Java versions of our file archiver (Weeks 08–09) are true?",
-      "statements": [
-        {
-          "text": "`new Archiver(\"src\")` is rejected by the Java compiler, while for the Python class `Archiver(ABC)` with `@abstractmethod` methods the error only appears at runtime, as a `TypeError` when an object is created.",
-          "answer": true,
-          "explanation": "An `abstract class` cannot be instantiated (compile-time error). Python's `ABC` checks when the object is created: `TypeError: Can't instantiate abstract class Archiver ...` (Week 08 `local_backup.py`). The book's own base class `Archive` is not abstract at all *(Book, Sec. 10.4, p. 86)*."
-        },
-        {
-          "text": "In Java, `ZIPArchiver.backup()` with the return type `ZIPArchive` compiles; just as in Python, the program fails only at runtime, when the caller uses the result as a manifest.",
-          "answer": false,
-          "explanation": "Java rejects the override at **compile time**: an overriding method must return the same type or a subtype of `List<FileEntry>`, and `@Override` reports a second error. Only Python (`zip_backup.py`) runs and fails later with `TypeError: object of type 'ZIPArchive' has no len()`. The override breaks the Liskov Substitution Principle *(Book, Glossary, p. 315)*."
-        },
-        {
-          "text": "`Files.createDirectories` in `LocalArchiver` also creates missing parent directories, whereas `Path.mkdir()` without arguments in the Python version creates only one level.",
-          "answer": true,
-          "explanation": "`createDirectories` creates the whole path; `mkdir()` raises `FileNotFoundError` if a parent is missing (Week 07/08 code)."
-        },
-        {
-          "text": "In Week 08's `local_backup.py`, the type hint `time_str: str = time.time()` makes the program stop with a `TypeError`, because `time.time()` returns a `float`.",
-          "answer": false,
-          "explanation": "Type hints are not checked when the program runs (slide 4: \"optional and unchecked\"); the program runs normally. A type hint is \"a compromise between static typing and dynamic typing\" *(Book, Glossary, p. 324)*. Week 09 corrected the hint to `float`."
-        }
-      ]
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "Week 09's `persistence.py` must check `isinstance(thing, bool)` **before** `isinstance(thing, int)`. Why is this order no longer an issue in Week 10's `persistence_ocp.py`, whose `save` builds the method name from `type(thing).__name__`?",
-      "options": [
-        "`persistence_ocp.py` no longer supports Booleans; `True` is saved as `int:1`.",
-        "`hasattr` searches the methods in alphabetical order, so `save_bool` is always found before `save_int`.",
-        "`type(True).__name__` is exactly `\"bool\"`, so `save_bool` is called, whereas `isinstance(True, int)` is also true because `bool` is a subclass of `int`.",
-        "Since Python 3.10, `bool` is no longer a subclass of `int`, so the order of the checks does not matter any more.",
-        "None of the others."
-      ],
-      "answer": 2,
-      "explanation": "`type(x)` gives the **exact** class, `isinstance` also accepts subclasses. In the `isinstance` chain, `True` would match `int` first and be written as `int:True`, which `load` cannot read back (`int(\"True\")` → `ValueError`) *(Book, Sec. 16.1, p. 146)*. With `\"save_\" + type(thing).__name__`, `True` goes to `save_bool` (dynamic dispatch, *Book, Sec. 16.2, p. 148*). (a) `save_bool`/`load_bool` exist. (b) `hasattr` checks one given name; there is no search order. (d) `bool` is still a subclass of `int`."
-    },
-    {
-      "type": "kprim",
-      "points": 2,
-      "prompt": "Which statements about object persistence (Ch. 16) are true?",
-      "statements": [
-        {
-          "text": "If the dict `{1: \"a\"}` is saved with `json` and loaded again, the result is `{\"1\": \"a\"}`; our own framework (`persistence_ocp.py`) gives back the integer key `1`.",
-          "answer": true,
-          "explanation": "JSON object keys are always strings. Our framework writes the key with its own type line (`int:1`) and `load_dict` restores it as an `int` (Week 09 `recipe.py` experiments; Week 10 `persistence_ocp.py`)."
-        },
-        {
-          "text": "In `persistence_ocp.py`, saving the string `\"hi\"` silently writes nothing, exactly as in Week 09's `persistence.py`.",
-          "answer": false,
-          "explanation": "Week 09's `if`/`elif` chain had no `else` and skipped unknown types silently. In Week 10, `save` asserts `hasattr(self, method_name)`, so `\"hi\"` fails loudly with `AssertionError: Unknown object type str` (there is no `save_str`; the book has one, *Book, Sec. 16.1, p. 147*)."
-        },
-        {
-          "text": "The book's `SaveAlias` keeps the `id` of every object it has saved in a set and writes an `alias` line when it meets the same object a second time.",
-          "answer": true,
-          "explanation": "\"we store the IDs of all saved objects in a set and write a special entry with the keyword `alias` and its unique ID when we see an object for the second time\" *(Book, Sec. 16.3, p. 150)*."
-        },
-        {
-          "text": "The book's first `LoadAlias` fails for a list that contains itself, because the new list is registered in `seen` only after all of its elements have been loaded.",
-          "answer": true,
-          "explanation": "The alias line is read while `load_list` is still building the list, so its ID is not in `seen` yet. The fix registers the list (`self.seen[ident] = result`) **before** loading the elements, with a loop instead of a list comprehension *(Book, Sec. 16.3, pp. 152–153)*."
-        }
-      ]
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "`pack_string` from `binary.py` (Week 10) encodes the string as UTF-8, packs `len(as_bytes)` with the format `\"i\"` as a header, and appends the body packed with `f\"{len(as_bytes)}s\"`. How many bytes does `pack_string(\"grüezi\")` return?",
-      "options": [
-        "7 bytes",
-        "10 bytes",
-        "28 bytes",
-        "11 bytes",
-        "None of the others."
-      ],
-      "answer": 3,
-      "explanation": "`\"grüezi\"` has 6 characters, but `ü` (code point 252) needs 2 bytes in UTF-8 (`0xC3 0xBC`), so the body has 7 bytes; the `\"i\"` header adds 4 → **11** *(Book, Sec. 17.3, p. 158; Sec. 17.4, p. 162)*. 7 is the body alone; 10 would be the result if the header and format used the number of **characters**, which is exactly why the code uses `len(as_bytes)`; 28 is the size of `\"grüezi\".encode(\"utf-32\")` (6 × 4 bytes + 4-byte byte-order mark)."
-    },
-    {
-      "type": "kprim",
-      "points": 2,
-      "prompt": "Which statements about character encodings and binary data (Ch. 17) are true?",
-      "statements": [
-        {
-          "text": "In UTF-8, every continuation byte begins with the bits `10`, so for any byte one can tell whether it starts a character or continues one.",
-          "answer": true,
-          "explanation": "\"if we look at any byte in a string we can immediately tell if it starts a character or continues a character\" *(Book, Sec. 17.3, p. 158)*."
-        },
-        {
-          "text": "UTF-32 stores every character in 4 bytes, so text in a Western European language needs about four times as much storage as necessary, but it is easy to process.",
-          "answer": true,
-          "explanation": "\"This scheme wastes a lot of memory if the text is written in a Western European language, since it uses four times as much storage as is absolutely necessary, but it's easy to process\" *(Book, Sec. 17.3, p. 158)*."
-        },
-        {
-          "text": "`struct.unpack(\"i\", data)` returns the integer itself, so `unpack(\"i\", header) + 1` works without indexing.",
-          "answer": false,
-          "explanation": "`unpack` always returns a **tuple**, even for a single value; that is why `unpack_string` writes `unpack(\"i\", header)[0]` *(Book, Sec. 17.4, pp. 160, 162)*."
-        },
-        {
-          "text": "In two's complement, even if `x` can be represented with a given number of bits, `-x` may not be representable.",
-          "answer": true,
-          "explanation": "Two's complement is asymmetric: with 4 bits the range is −8 to 7, so −8 is representable but 8 is not. \"even if x is a valid number, −x may not be\" *(Book, Sec. 17.1, p. 155)*."
-        }
-      ]
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "How is one `BasicRec` stored in the file of our `FileBackedDatabase` (Week 11)?",
-      "options": [
-        "As a 4-byte integer header with the length of the body in bytes, followed by the UTF-8 bytes of `str(record)`, e.g. `exp1:[1, 2]`; the records follow each other without separators.",
-        "As a fixed-size record of 21 characters: name, timestamp and readings, separated and padded with null bytes.",
-        "As one line per value in the format `type:value`, as in our persistence framework, starting with a line `BasicRec:2`.",
-        "As a 4-byte header with the number of **characters** of the name, followed by the record serialized with `pickle.dumps`.",
-        "None of the others."
-      ],
-      "answer": 0,
-      "explanation": "`pack_to_file` turns the record into its text form with `str(record)` (`name:[m1, m2, ...]`) and passes it to `pack_string`: header `pack(\"i\", len(as_bytes))` + body. For `exp1:[1, 2]` this is `0b 00 00 00` + 11 bytes. (b) is the **book's** `Experiment` format (`RECORD_LEN` = 21, null-byte padding) *(Book, Sec. 18.2, pp. 168–169)*. (c) is the Ch. 16 text format, which the database does not use. (d) mixes in `pickle`, which is not used, and the length is counted in bytes, not characters. The lecture chose variable-length records (spend time to save space), the book fixed-length records (spend space to save time) *(Book, Sec. 18.2 box \"Tradeoffs\", p. 169)*."
-    },
-    {
-      "type": "kprim",
-      "points": 2,
-      "prompt": "Which statements about our database (Week 11) and the book's block-based database (Ch. 18) are true?",
-      "statements": [
-        {
-          "text": "Our `FileBackedDatabase.get` opens the file and reads the requested record from it.",
-          "answer": false,
-          "explanation": "`get` is not overridden: the inherited `DictDatabase.get` returns `self._data.get(key, None)` from the in-memory dictionary. The file is only read once, in `_load` during construction (same in the book: \"When we get a record, we simply get it from the in-memory dictionary\", *Book, Sec. 18.3, p. 170*)."
-        },
-        {
-          "text": "The book's `_cleanup` compacts storage: live records from partly outdated blocks are moved together so that no stale record remains on disk.",
-          "answer": false,
-          "explanation": "\"This method doesn't compact storage, i.e., it doesn't move records around to get rid of stale blocks within records. Production-quality databases do this periodically\" *(Book, Sec. 18.6, p. 175)*. It only deletes blocks whose records are **all** outdated and renames the rest."
-        },
-        {
-          "text": "In the book's `Blocked` database, the block that holds a record is computed from its sequence ID as `seq_id // RECORDS_PER_BLOCK`.",
-          "answer": true,
-          "explanation": "`_get_block_id` returns `seq_id // Blocked.RECORDS_PER_BLOCK`: \"Since we know how many records there are in a block, we can quickly calculate which block contains the record with a particular sequence ID\" *(Book, Sec. 18.4, pp. 171–172)*."
-        },
-        {
-          "text": "Adding a record to our `DictDatabase` whose key already exists raises an `AssertionError`, so that existing records cannot be lost.",
-          "answer": false,
-          "explanation": "`add` simply does `self._data[key] = record`, which **overwrites** the old record (checked in the L11 note). The book even tests this behaviour with `test_add_then_overwrite` *(Book, Sec. 18.1, p. 167)*."
-        }
-      ]
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "In the book's virtual machine (Ch. 25), the op codes include `ldc` = 2, `str` = 5 and `add` = 6. Which assembly instruction does the VM execute for the instruction word `0x020006`?",
-      "options": [
-        "`ldc R0 6`",
-        "`add R2 R0`",
-        "`add R0 R2`",
-        "`add R0 2` (add the constant 2 to R0)",
-        "None of the others."
-      ],
-      "answer": 2,
-      "explanation": "`fetch` takes the op code from the **lowest** byte (`instruction & OP_MASK`), then shifts right by 8 bits for `arg0` and again for `arg1` *(Book, Sec. 25.2, p. 245)*. For `0x020006`: op = `0x06` = `add`, arg0 = `0x00` = R0, arg1 = `0x02` = R2 → `add R0 R2`, i.e. `R0 = R0 + R2`. The book's assembled counting program contains exactly this word for `add R0 R2` (p. 247). (a) reads the bytes from left to right. (b) swaps the operands. (d) `add` has the format `rr` (two registers); only `ldc`, `beq`, `bne` take a constant (Table 25.1, p. 244)."
-    },
-    {
-      "type": "single",
-      "points": 2,
-      "prompt": "Which description matches the architecture of the book's virtual machine (Ch. 25)?",
-      "options": [
-        "An instruction pointer, 8 registers R0–R7, and 256 words of memory that hold only the data; the program is kept in a separate instruction memory.",
-        "An instruction pointer, 4 registers R0–R3, and 64K words of memory, so that every address needs two bytes.",
-        "A stack pointer instead of registers, and 256 words of memory shared by the program and its data.",
-        "An instruction pointer, 4 registers R1–R4, and 255 words of memory, because address 0 is reserved for the `hlt` instruction.",
-        "None of the others."
+        "It appends only the new record to the end of the file.",
+        "It stores the record only in memory; the file is written when the program ends.",
+        "It writes the record into the block that `seq_id // RECORDS_PER_BLOCK` selects.",
+        "It appends the record to the file and then removes older versions of it (compaction).",
+        "None of the others"
       ],
       "answer": 4,
-      "explanation": "**None of the others** is correct. The VM has (1) an instruction pointer, initialised to address 0, \"so that is where every program must start\" (part of the VM's ABI), (2) **four registers R0 to R3** (\"everything happens in or through registers\"), and (3) **256 words** of memory, holding program **and** data, so that every address fits into one byte *(Book, Sec. 25.1, p. 243)*. (a) wrong register count and separate program memory. (b) 16-bit addresses and 64K words are the book's exercise \"Using Long Addresses\" (p. 253). (c) A stack pointer only appears in the exercise \"Call and Return\" (p. 254). (d) Registers start at R0, and address 0 holds the program's **first** instruction."
+      "explanation": "**None of the others** is correct. `add` first calls `super().add(record)` (the dictionary of `DictDatabase`) and then `_save()`, which opens the file in `\"wb\"` mode and writes **all** records again (Week 11). \"We are loading the entire database the first time we want a single record, and saving the entire database every time we add a record\" *(Book, Sec. 18.3, p. 170)*. (a) and (d) describe an append-only, log-structured design, which ours is not. (b) is wrong: the file is rewritten at every `add`. (c) is the book's block-based `Blocked` database *(Sec. 18.4)*, not our `FileBackedDatabase`."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "In our virtual machine, where are the program and its data stored?",
+      "options": [
+        "The program in RAM; the data only in the four registers R0–R3",
+        "The program in a separate, read-only instruction memory; the data in RAM",
+        "Both together in a single block of 256 words of memory",
+        "The program in RAM; the data in a separate file that `.data` points to",
+        "None of the others"
+      ],
+      "answer": 2,
+      "explanation": "**(c)**: \"256 words of memory, each of which can store a single value. Both the program and its data live in this single block of memory; we chose the size 256 so that the address of each word will fit in a single byte\" *(Book, Sec. 25.1, p. 243)*. In `vm.py`, `initialize` copies the program into `self.ram` (`RAM_LEN = 256`) and fills the rest with 0; `ldr` and `str` read and write the same list (Week 12). (a) is wrong: the registers hold only four values, and `str` writes data into RAM. (b) is wrong: there is no separate instruction memory, and nothing is read-only. (d) is wrong: in the book, `.data` only marks where the data section starts in the **same** memory, right after the program *(Sec. 25.4, p. 251)*, and the lecture assembler has no `.data` at all. (e) is wrong because (c) is correct."
+    },
+    {
+      "type": "single",
+      "points": 2,
+      "prompt": "What does our assembler (`assembler.py`) do?",
+      "options": [
+        "It turns numeric machine instructions back into assembly code.",
+        "It executes the instructions one by one and updates the registers.",
+        "It turns the JSON list programs of our interpreter into instructions for the VM.",
+        "It translates assembly code such as `ldc R0 3` into numeric instructions and replaces labels by addresses.",
+        "None of the others"
+      ],
+      "answer": 3,
+      "explanation": "**(d)**: an assembler \"is just a small compiler for a language that very closely represents actual machine instructions\" *(Book, Sec. 25.3, p. 247)*. `assemble` drops comments and empty lines, `_find_labels` records the address of each label (labels take no space), and `_compile` packs op code and operands into one number, written out as 6 hex digits (Week 12; *pp. 248–250*). (a) is a **disassembler**, which the book leaves as an exercise *(p. 254)*. (b) is the job of the **virtual machine** (`VirtualMachine.run`). (c) is wrong: the assembler reads assembly text; it has nothing to do with the Ch. 7 interpreter. (e) is wrong because (d) is correct."
     },
     {
       "type": "parsons",

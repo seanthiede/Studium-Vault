@@ -1,0 +1,339 @@
+QUIZ.register({
+  "kind": "parsons",
+  "title": "Ch. 7: First interpreter, do_function and main (Python)",
+  "chapter": "7",
+  "questions": [
+    {
+      "type": "parsons",
+      "points": 15,
+      "language": "python",
+      "prompt": "Reconstruct the dispatcher `do_function`, the function `main` and the entry point of the first interpreter from Week 2. `do_add(args)` and `do_abs(args)` are already given (defined above, not shown); `json` and `sys` are imported. A program file contains a JSON list such as `[\"abs\", 0]`.",
+      "description": [
+        "`do_function(func_name, args)` dispatches with an `if`/`elif` chain: `\"add\"` calls `do_add`, `\"abs\"` calls `do_abs`, and the result is printed; any other name raises `NotImplementedError`",
+        "`main` checks that exactly one command-line argument (the program file) was given; **inside** the `with` block it parses the file as JSON, takes the first element as the function name and passes the remaining elements as the argument list",
+        "`main()` is only called when the file is run as a script, not when it is imported"
+      ],
+      "lines": [
+        "filename = sys.argv[0]",
+        "if func_name == \"add\":",
+        "func_name = program[0]",
+        "with open(filename, \"r\") as f:",
+        "raise NotImplementedError(\"only add and abs are supported in our DSL\")",
+        "else:",
+        "elif func_name == \"abs\":",
+        "print(result)",
+        "def do_function(func_name, args):",
+        "result = do_abs(args)",
+        "do_function(func_name, program[1])",
+        "if __name__ == \"__main__\":",
+        "print(result)",
+        "do_function(func_name, program[1:])",
+        "assert len(sys.argv) == 2, \"Usage: interpreter.py <filename>\"",
+        "filename = sys.argv[1]",
+        "def main():",
+        "main()",
+        "result = do_add(args)",
+        "program = json.load(f)"
+      ],
+      "solutions": [
+        [
+          [
+            9,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        [
+          [
+            9,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            17,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        [
+          [
+            17,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ],
+        [
+          [
+            17,
+            0
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            9,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            12,
+            0
+          ],
+          [
+            18,
+            1
+          ]
+        ]
+      ],
+      "explanation": "**Distractors:** Line 1 (`sys.argv[0]`) is the name of the script itself (`interpreter.py`); the first real command-line argument, the program file, is `sys.argv[1]`, which is also why the `assert` checks `len(sys.argv) == 2`. Line 11 (`program[1]`) passes a single element instead of the list of all remaining elements: for `[\"abs\", 0]` the argument would be `0` instead of `[0]`, and `len(args)` in `do_abs` fails with a `TypeError`. The slice `program[1:]` always gives a list, so `do_add`/`do_abs` can check the number of arguments with `len(args)`. **Order and indentation:** `do_function` and `main` are independent definitions (a name is only looked up when the function is called), so both orders are accepted; the `if __name__ == \"__main__\":` block must come last, because `main` has to exist when it runs. In `main`, the `assert` comes first, `filename` must be set before `open(filename, ...)`, and `program` must be parsed before `program[0]` is read. `func_name = program[0]` and the call would also work at level 1 (after the `with`), but the description puts them inside the `with` block, as in the lecture code. The two `print(result)` lines are identical, so either can go in either branch. Note `json.load(f)` (reads from a file object), not `json.loads` (parses a string). *(Lecture: Week02/coding/interpreter.py, lines 20–41, without the commented-out `UnsupportedOperation` line. In Week 3 / Book Ch. 7 the `if/elif` chain is replaced by a lookup table of `do_*` functions, see `ch07-do-dispatch`, so that new operations can be added without changing the dispatcher.)*"
+    }
+  ]
+});

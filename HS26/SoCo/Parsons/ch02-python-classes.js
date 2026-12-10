@@ -1,0 +1,110 @@
+QUIZ.register({
+  "kind": "parsons",
+  "title": "Ch. 2: Shape and Circle classes (Python)",
+  "chapter": "2",
+  "questions": [
+    {
+      "type": "parsons",
+      "points": 15,
+      "language": "python",
+      "prompt": "Reconstruct the base class `Shape` and the derived class `Circle` from the Week 01 lecture code `shapes.py` (Book, Sec. 2.1). `math` is already imported. The class `Square` and the loop over the shapes are left out.",
+      "description": [
+        "`Shape` is the contract every shape must satisfy: its constructor stores the shape's name, and its methods `perimeter` and `area` signal that a derived class has to provide them",
+        "`Circle` is derived from `Shape`; its constructor lets the base class store the name first and then stores the radius",
+        "`Circle` overrides `perimeter` (2πr) and `area` (πr²); in both classes the methods appear in the order constructor, `perimeter`, `area`"
+      ],
+      "lines": [
+        "class Shape:",
+        "raise NotImplemented(\"area\")",
+        "super().__init__(name)",
+        "super().__init__(self, name)",
+        "def perimeter(self):",
+        "def __init__(self, name, radius):",
+        "return 2 * math.pi * self.radius",
+        "raise NotImplementedError(\"area\")",
+        "def area(self):",
+        "class Circle:",
+        "return 2 * math.pi * radius",
+        "def area(self):",
+        "return math.pi * self.radius ** 2",
+        "def __init__(self, name):",
+        "self.radius = radius",
+        "self.name = name",
+        "raise NotImplementedError(\"perimeter\")",
+        "class Circle(Shape):",
+        "def perimeter(self):"
+      ],
+      "solutions": [
+        [
+          [1, 0],
+          [14, 1],
+          [16, 2],
+          [5, 1],
+          [17, 2],
+          [9, 1],
+          [8, 2],
+          [18, 0],
+          [6, 1],
+          [3, 2],
+          [15, 2],
+          [19, 1],
+          [7, 2],
+          [12, 1],
+          [13, 2]
+        ],
+        [
+          [1, 0],
+          [14, 1],
+          [16, 2],
+          [5, 1],
+          [17, 2],
+          [12, 1],
+          [8, 2],
+          [18, 0],
+          [6, 1],
+          [3, 2],
+          [15, 2],
+          [19, 1],
+          [7, 2],
+          [9, 1],
+          [13, 2]
+        ],
+        [
+          [1, 0],
+          [14, 1],
+          [16, 2],
+          [19, 1],
+          [17, 2],
+          [9, 1],
+          [8, 2],
+          [18, 0],
+          [6, 1],
+          [3, 2],
+          [15, 2],
+          [5, 1],
+          [7, 2],
+          [12, 1],
+          [13, 2]
+        ],
+        [
+          [1, 0],
+          [14, 1],
+          [16, 2],
+          [19, 1],
+          [17, 2],
+          [12, 1],
+          [8, 2],
+          [18, 0],
+          [6, 1],
+          [3, 2],
+          [15, 2],
+          [5, 1],
+          [7, 2],
+          [9, 1],
+          [13, 2]
+        ]
+      ],
+      "explanation": "**Distractors:** `super().__init__(self, name)` passes `self` twice, because `super()` already returns an object bound to the current instance: `TypeError: Shape.__init__() takes 2 positional arguments but 3 were given`. `class Circle:` has no base class, so a circle would not be a `Shape`, and `super().__init__(name)` would call `object.__init__(name)`: `TypeError: object.__init__() takes exactly one argument`. `return 2 * math.pi * radius` uses `radius`, which is only a parameter of the constructor; in `perimeter` it is undefined (`NameError`). Values that must outlive the constructor are stored as attributes and read through `self`. `raise NotImplemented(\"area\")` confuses two names: `NotImplemented` is a special constant that operator methods such as `__eq__` return, not an exception class, so calling it raises `TypeError: 'NotImplementedType' object is not callable`. The exception is `NotImplementedError`. **Order and indentation:** `Shape` must come first: the base class in `class Circle(Shape):` is looked up when the `class` statement runs, so it must already exist (otherwise `NameError`). Methods are at level 1, their bodies at level 2. In the constructor, `super().__init__(name)` comes first as the description says, so the base class sets up its part of the object before the subclass adds its own. The lines `def perimeter(self):` and `def area(self):` appear twice; either copy may go into either class. **Concept:** `Shape` defines a **contract**: \"an object must satisfy it in order to be considered a shape, i.e., must provide methods with these names that do what those names suggest\" *(Book, Sec. 2.1, pp. 7–8)*. Because `Circle` and `Square` have the same methods, they can be used interchangeably (**polymorphism**, p. 8). If a derived class forgets to override a method, the inherited one raises `NotImplementedError` and the mistake shows up immediately. *(Week01/coding/shapes.py, lines 3–24; the book defines `Square` before `Circle`, otherwise the code is the same.)*"
+    }
+  ]
+});

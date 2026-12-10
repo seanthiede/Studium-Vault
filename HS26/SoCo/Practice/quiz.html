@@ -67,6 +67,8 @@
   #picker label { border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; cursor: pointer; user-select: none; }
   #picker label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: #fff; }
   #picker input { display: none; }
+  #picker.collapsed > :not(.picker-toggle) { display: none; }
+  #picker .picker-toggle { font-weight: 600; }
   #examBar { display: none; gap: 8px; align-items: center; }
   body.exam-loaded #examBar { display: flex; }
   #timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 17px; }
@@ -221,6 +223,7 @@ function renderPicker() {
   document.querySelectorAll(".tabs button").forEach(button =>
     button.classList.toggle("active", button.dataset.mode === mode));
   picker.innerHTML = "";
+  picker.classList.remove("collapsed");
   if (mode === "weeks") {
     const saved = storageGet("soco-quiz-weeks", ["demo"]);
     for (const week of WEEKS)
@@ -234,12 +237,26 @@ function renderPicker() {
     const list = QUIZ.indexes.parsons || [];
     if (!list.length) { picker.append(el("span", { class: "hint" }, "No Parsons problems yet (Parsons/index.js is missing or empty).")); return; }
     const saved = storageGet("soco-quiz-parsons", []);
+    const toggleButton = el("button", { class: "picker-toggle" });
     const allButton = el("button", {}, "All");
     const noneButton = el("button", {}, "None");
+    const updateToggle = () => {
+      const collapsed = storageGet("soco-quiz-parsons-collapsed", false);
+      const selectedCount = picker.querySelectorAll("input:checked").length;
+      picker.classList.toggle("collapsed", collapsed);
+      toggleButton.textContent = collapsed
+        ? `▸ Show Parsons list (${selectedCount} of ${list.length} selected)`
+        : "▾ Hide Parsons list";
+    };
+    toggleButton.onclick = () => {
+      storageSet("soco-quiz-parsons-collapsed", !storageGet("soco-quiz-parsons-collapsed", false));
+      updateToggle();
+    };
     allButton.onclick = () => picker.querySelectorAll("input").forEach(box => { box.checked = true; });
     noneButton.onclick = () => picker.querySelectorAll("input").forEach(box => { box.checked = false; });
-    picker.append(allButton, noneButton);
+    picker.append(toggleButton, allButton, noneButton);
     list.forEach(entry => picker.append(pickerOption("checkbox", "parsons", entry.file, entry.title || entry.file, saved.includes(entry.file))));
+    updateToggle();
   }
 }
 
