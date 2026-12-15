@@ -7,12 +7,7 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "java",
-      "prompt": "Reconstruct the method `hashAll` of `FileHasher.java` (Week 09). The class `FileHasher`, its constant `HASH_LEN` and the method `public static String hashFile(Path file)` (SHA-256 of the file's bytes, first `HASH_LEN` hex digits) are given, as are the imports. `Archiver.backup()` calls the method as `FileHasher.hashAll(this.sourcePath)`.",
-      "description": [
-        "`hashAll` walks the whole directory tree below `root` as a stream of paths and keeps only regular files (no directories)",
-        "for each file it computes the path relative to `root` and the file's hash code, and adds a `FileEntry` with the two to the result list",
-        "the stream is closed inside the `try`; an `IOException` is caught and its stack trace printed; the result list is returned in every case"
-      ],
+      "prompt": "In the following, you have scrambled lines from a Java method we have implemented for our `FileHasher` class. Reorder the lines to reconstruct the complete method so that it works as intended.",
       "lines": [
         "paths.close();",
         "List<Path> files = paths.filter(path -> Files.isRegularFile(path)).toList();",
@@ -36,436 +31,268 @@ QUIZ.register({
       ],
       "solutions": [
         [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [5, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [14, 0]
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [5, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [7, 0]
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [7, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [14, 0]
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [7, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [5, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [14, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [7, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [14, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [5, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [5, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [14, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [5, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [7, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [7, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [14, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [7, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [5, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [14, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [7, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [14, 2],
-          [1, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [5, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [5, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [14, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [5, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [7, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [7, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [14, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [7, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [5, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [14, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [7, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [9, 3],
-          [16, 3],
-          [10, 3],
-          [14, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [5, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [5, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [14, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [5, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [7, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [7, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [14, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [7, 2],
-          [8, 1],
-          [19, 2],
-          [14, 1],
-          [3, 1],
-          [5, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [14, 2],
-          [8, 1],
-          [19, 2],
-          [5, 1],
-          [3, 1],
-          [7, 0]
-        ],
-        [
-          [6, 0],
-          [4, 1],
-          [11, 1],
-          [17, 2],
-          [2, 2],
-          [1, 2],
-          [13, 2],
-          [16, 3],
-          [9, 3],
-          [10, 3],
-          [14, 2],
-          [8, 1],
-          [19, 2],
-          [7, 1],
-          [3, 1],
-          [5, 0]
+          [
+            6,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            13,
+            2
+          ],
+          [
+            16,
+            3
+          ],
+          [
+            9,
+            3
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ]
       ],
       "explanation": "**Distractors:** without `static`, `hashAll` would belong to a `FileHasher` object, but `Archiver` calls it through the class name: \"non-static method `hashAll(Path)` cannot be referenced from a static context\" (checked). `Files.isDirectory` keeps the directories instead of the files; `hashFile` cannot read a directory, prints the stack trace and returns `null`, and the real files are never hashed. `file.relativize(root)` computes the way **from the file back to the root** (e.g. `..\\..`), not the file's name relative to the root, so the manifest would contain useless names and `copyFiles` would resolve wrong paths. **Order:** `result` is declared before the `try` because it is returned after the `catch`; `return result;` inside the `try` would leave the `catch` path without a return value (\"missing return statement\", checked). `paths` must exist before `files`, `files` before the loop, and both `relativePath` and `hashCode` before `result.add(...)`. Several orders are valid: the two `String` lines are independent, and `paths.close();` may also come directly after the `files` line, because `toList()` is a terminal operation that has already collected all paths (the lecture closes after the loop). The three lines `}` are interchangeable. **Design:** the Java counterpart of the book's `hash_all`, which uses `glob(\"**/*.*\", root_dir=root, recursive=True)` and `sha256(data).hexdigest()[:HASH_LEN]` *(Book, Sec. 10.1, p. 82)*; Java uses the stream API (`Files.walk`, `filter` with a lambda, `toList()`) and `Path.relativize` to get names relative to the source directory, as in the Python manifest. Additional observation (not from slides or book): if an exception is thrown inside the loop, `paths.close()` is skipped; `try (Stream<Path> paths = Files.walk(root)) { ... }` would close the stream in every case. *(Lecture: Week09/coding/java/archiver/FileHasher.java, lines 18–33.)*"

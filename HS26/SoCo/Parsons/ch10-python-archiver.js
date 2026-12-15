@@ -7,11 +7,9 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the abstract base class `Archiver` from `local_backup.py` (Week 08). Its constructor, which stores the source directory in `self._source_path`, is left out. `ABC`, `abstractmethod`, `List`, `Tuple`, `hash_all` and `time` are imported.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`Archiver` is an abstract base class; its template method `backup` hashes all files of the source directory, takes the timestamp, then writes the manifest and copies the files (in this order)",
-        "after `backup` comes `current_time`, a method that needs neither an object nor a class and returns the current time in whole seconds as a string",
-        "last come the two steps `_write_manifest` and `_copy_files` (in this order): abstract methods that every child class must implement"
+        "defines an abstract base class `Archiver` with the template method `backup`, a helper `current_time` and the two abstract steps `_write_manifest` and `_copy_files` (its constructor is not part of the task)"
       ],
       "lines": [
         "self._write_manifest(manifest, timestamp)",
@@ -37,79 +35,271 @@ QUIZ.register({
       ],
       "solutions": [
         [
-          [5, 0],
-          [9, 1],
-          [11, 2],
-          [14, 2],
-          [16, 2],
-          [18, 2],
-          [2, 1],
-          [17, 1],
-          [20, 2],
-          [19, 2],
-          [13, 1],
-          [12, 1],
-          [3, 2],
-          [15, 1],
-          [8, 1],
-          [10, 2]
+          [
+            5,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            3,
+            2
+          ]
         ],
         [
-          [5, 0],
-          [9, 1],
-          [11, 2],
-          [14, 2],
-          [16, 2],
-          [18, 2],
-          [2, 1],
-          [17, 1],
-          [20, 2],
-          [19, 2],
-          [13, 1],
-          [12, 1],
-          [10, 2],
-          [15, 1],
-          [8, 1],
-          [3, 2]
+          [
+            5,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            3,
+            2
+          ]
         ],
         [
-          [5, 0],
-          [9, 1],
-          [11, 2],
-          [14, 2],
-          [16, 2],
-          [18, 2],
-          [2, 1],
-          [17, 1],
-          [20, 2],
-          [19, 2],
-          [15, 1],
-          [12, 1],
-          [3, 2],
-          [13, 1],
-          [8, 1],
-          [10, 2]
+          [
+            5,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            3,
+            2
+          ]
         ],
         [
-          [5, 0],
-          [9, 1],
-          [11, 2],
-          [14, 2],
-          [16, 2],
-          [18, 2],
-          [2, 1],
-          [17, 1],
-          [20, 2],
-          [19, 2],
-          [15, 1],
-          [12, 1],
-          [10, 2],
-          [13, 1],
-          [8, 1],
-          [3, 2]
+          [
+            5,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            3,
+            2
+          ]
         ]
       ],
-      "explanation": "**Distractors:** `class Archiver:` without `ABC` still runs, but `@abstractmethod` is only enforced for classes derived from `ABC`; a child class that forgets `_copy_files` could then be instantiated and would just do nothing in that step. With `ABC`, Python refuses to create objects of a class that still has abstract methods. `@classmethod` would pass the class as the first argument, but `current_time()` has no parameter for it, so `Archiver.current_time()` raises a `TypeError`. `def current_time(self)` makes it an instance method, and the call `Archiver.current_time()` through the class supplies no `self` (another `TypeError`). `self._write_manifest(manifest, timestamp)` swaps the arguments: the type hints are not checked at run time, so the error only shows up inside `LocalArchiver._write_manifest`, where `timestamp + \".csv\"` would try to add a list and a string. **Order and indentation:** methods are at level 1, decorators directly above the method they decorate (same level), bodies at level 2. The method order is fixed by the description (Python accepts any order); the two identical `@abstractmethod` lines and the two `pass` lines are interchangeable. In `backup`, `manifest` and `timestamp` must exist before `_write_manifest` uses them, and the files are copied last. **Design:** `backup` is a *template method*: \"a parent class defines an overall sequence of operations by calling abstract methods that child classes must then implement\" *(Book, Glossary, p. 322)*; the book refactors the archiver into such a base class in Sec. 10.4 *(pp. 86–87)*, where it is called `Archive` and is not derived from `ABC`. *(Lecture: Week08/coding/python/local_backup.py, lines 13–37, without the constructor; the hint `time_str: float` is the corrected one from the Week 09 copy, Week 08 wrote `str`.)*"
+      "explanation": "**Distractors:** `class Archiver:` without `ABC` still runs, but `@abstractmethod` is only enforced for classes derived from `ABC`; a child class that forgets `_copy_files` could then be instantiated and would just do nothing in that step. With `ABC`, Python refuses to create objects of a class that still has abstract methods. `@classmethod` would pass the class as the first argument, but `current_time()` has no parameter for it, so `Archiver.current_time()` raises a `TypeError`. `def current_time(self)` makes it an instance method, and the call `Archiver.current_time()` through the class supplies no `self` (another `TypeError`). `self._write_manifest(manifest, timestamp)` swaps the arguments: the type hints are not checked at run time, so the error only shows up inside `LocalArchiver._write_manifest`, where `timestamp + \".csv\"` would try to add a list and a string. **Order and indentation:** methods are at level 1, decorators directly above the method they decorate (same level), bodies at level 2. The description lists the methods in the order of the lecture code (the two abstract steps are accepted in either order); the two identical `@abstractmethod` lines and the two `pass` lines are interchangeable. In `backup`, `manifest` and `timestamp` must exist before `_write_manifest` uses them, and the files are copied last. **Design:** `backup` is a *template method*: \"a parent class defines an overall sequence of operations by calling abstract methods that child classes must then implement\" *(Book, Glossary, p. 322)*; the book refactors the archiver into such a base class in Sec. 10.4 *(pp. 86–87)*, where it is called `Archive` and is not derived from `ABC`. *(Lecture: Week08/coding/python/local_backup.py, lines 13–37, without the constructor; the hint `time_str: float` is the corrected one from the Week 09 copy, Week 08 wrote `str`.)*"
     }
   ]
 });

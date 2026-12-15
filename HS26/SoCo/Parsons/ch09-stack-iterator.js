@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the class `Stack`, which can be used directly in a `for` loop, and the code that uses it. The constructor and `push` are already given (inside the class, not shown): `__init__` sets `self.elements = []`, and `push(element)` appends an element to it.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`pop` removes and returns the **last** element of the list (last in, first out); the stack is its own iterator",
-        "`__next__` pops the next element; when the stack is empty, it translates the list's `IndexError` into the exception that ends a `for` loop",
-        "The program pushes `\"first\"` and `\"second\"`, prints `second` and `first` in a loop, then prints `after the loop` and checks that the loop has emptied the stack"
+        "defines a class `Stack` that can be used directly in a `for` loop (its constructor and `push` are not part of the task)",
+        "pushes two strings, prints them in a loop, prints `after the loop` and checks that the stack is empty"
       ],
       "lines": [
         "return self.elements.pop()",

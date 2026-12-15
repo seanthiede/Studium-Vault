@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the mock object class `Fake` from the lecture and the helper `fake_it`, which replaces a global function with a `Fake`.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "the constructor creates the empty lists `calls` and `results` and then stores `func` and `value` (in this order)",
-        "calling a `Fake` with any arguments records the positional arguments; if a function was given, it calls it with these arguments, records and returns its result, otherwise it records and returns the fixed `value`",
-        "`fake_it(name, func, value)` creates a `Fake`, puts it into the global namespace under the given name and returns it"
+        "defines the mock object class `Fake`, which records its calls and returns either the result of a given function or a fixed value",
+        "defines `fake_it`, which replaces a global function with a `Fake`"
       ],
       "lines": [
         "globals()[name] = fake",

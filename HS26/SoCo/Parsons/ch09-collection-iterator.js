@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the iterator methods of the class `Collection` and the code that uses it. The constructor and `add` are already given (inside the class, not shown): `__init__` sets `self.elements = []`, and `add(element)` appends an element to it.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`Collection` is its own iterator: `__iter__` resets the read position to the start and returns the collection itself",
-        "`__next__` returns the element at the current position and then moves one position forward; once all elements have been returned, it ends the iteration",
-        "The program adds `\"alice\"`, `\"bob\"` and `\"john\"` and prints them in this order with a `for` loop"
+        "defines a class `Collection` that is its own iterator (its constructor and `add` are not part of the task)",
+        "adds `\"alice\"`, `\"bob\"` and `\"john\"` to a collection and prints them in a `for` loop"
       ],
       "lines": [
         "return self",

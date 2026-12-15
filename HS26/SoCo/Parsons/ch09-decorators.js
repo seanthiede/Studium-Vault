@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the book's decorator that takes an argument: `wrap(label)` creates a decorator that wraps a function so that a labelled line is printed before and after every call. Then apply it to a function `original` and call that function.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`wrap(label)` is not itself the decorator: it returns `_decorate`, the one-argument function that Python applies to the decorated function",
-        "`_decorate(func)` returns `_inner`, which accepts any number of positional arguments, prints `++ <label>`, calls `func` with the same arguments and prints `-- <label>`",
-        "`original(message)` is decorated with the label `\"wrapping\"` using the `@` syntax; `original(\"example\")` prints `++ wrapping`, `original: example`, `-- wrapping`"
+        "defines a decorator `wrap(label)` that prints a labelled line before and after every call of the decorated function",
+        "decorates a function `original` with it and calls `original`"
       ],
       "lines": [
         "func(args)",

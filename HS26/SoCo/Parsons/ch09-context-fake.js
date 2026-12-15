@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the context manager `ContextFake` and a check that uses it. `Fake` (with `calls` and `results`), `process_dataset` and `log_warning_function` are already defined.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`ContextFake` extends `Fake`; its constructor first calls the parent constructor, then stores the name of the function to replace and an empty slot `original` (in this order)",
-        "entering the `with` block checks that the name exists, saves the original function and puts the fake in its place; leaving the block puts the original back",
-        "inside a `with` block, `check_no_lasting_effects` creates a dataset with one negative value, processes it and checks that the fake was called once; after the block it checks that the original function is back"
+        "defines a context manager `ContextFake`, derived from `Fake`, that temporarily replaces a global function with a fake",
+        "defines `check_no_lasting_effects`, which uses it in a `with` block and checks that the original function is back afterwards"
       ],
       "lines": [
         "with ContextFake(\"log_warning_function\", func=lambda x: 22) as fake:",

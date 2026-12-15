@@ -7,11 +7,9 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the static packing methods of `BasicRec` (`record.py`, Week 11), which `FileBackedDatabase` uses. Given and left out: the constructor (`self._name`, `self._measurements`), `key`, `get_header_size` (returns 4), `__str__` (returns e.g. `exp1:[1, 2]`) and the static methods `pack_string`/`unpack_string` from Ch. 17 (4-byte length header + UTF-8 bytes). `unpack` is imported from `struct`.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "all methods are static and appear in the order `get_record_length`, `pack_to_file`, `unpack_from_file`; `get_record_length(header)` returns the integer stored in the 4-byte header",
-        "`pack_to_file(record)` turns the record into its text form `name:[m1, m2, ...]` and packs that string",
-        "`unpack_from_file(buffer)` unpacks the string, splits it into name and measurement text, removes the brackets, converts every comma-separated value to an integer and returns a new `BasicRec`"
+        "defines the methods `get_record_length`, `pack_to_file` and `unpack_from_file` of the record class `BasicRec`, which `FileBackedDatabase` uses to store records in a binary file (the other methods are not part of the task)"
       ],
       "lines": [
         "return BasicRec.pack_string(as_string)",
@@ -36,106 +34,376 @@ QUIZ.register({
       ],
       "solutions": [
         [
-          [13, 0],
-          [3, 1],
-          [2, 1],
-          [7, 2],
-          [15, 1],
-          [10, 1],
-          [17, 2],
-          [1, 2],
-          [16, 1],
-          [9, 1],
-          [5, 2],
-          [14, 2],
-          [12, 2],
-          [4, 2],
-          [6, 2]
+          [
+            13,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ]
         ],
         [
-          [13, 0],
-          [3, 1],
-          [2, 1],
-          [7, 2],
-          [16, 1],
-          [10, 1],
-          [17, 2],
-          [1, 2],
-          [15, 1],
-          [9, 1],
-          [5, 2],
-          [14, 2],
-          [12, 2],
-          [4, 2],
-          [6, 2]
+          [
+            13,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            1,
+            2
+          ]
         ],
         [
-          [13, 0],
-          [15, 1],
-          [2, 1],
-          [7, 2],
-          [3, 1],
-          [10, 1],
-          [17, 2],
-          [1, 2],
-          [16, 1],
-          [9, 1],
-          [5, 2],
-          [14, 2],
-          [12, 2],
-          [4, 2],
-          [6, 2]
+          [
+            13,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ]
         ],
         [
-          [13, 0],
-          [15, 1],
-          [2, 1],
-          [7, 2],
-          [16, 1],
-          [10, 1],
-          [17, 2],
-          [1, 2],
-          [3, 1],
-          [9, 1],
-          [5, 2],
-          [14, 2],
-          [12, 2],
-          [4, 2],
-          [6, 2]
+          [
+            13,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            2
+          ]
         ],
         [
-          [13, 0],
-          [16, 1],
-          [2, 1],
-          [7, 2],
-          [3, 1],
-          [10, 1],
-          [17, 2],
-          [1, 2],
-          [15, 1],
-          [9, 1],
-          [5, 2],
-          [14, 2],
-          [12, 2],
-          [4, 2],
-          [6, 2]
+          [
+            13,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            1,
+            2
+          ]
         ],
         [
-          [13, 0],
-          [16, 1],
-          [2, 1],
-          [7, 2],
-          [15, 1],
-          [10, 1],
-          [17, 2],
-          [1, 2],
-          [3, 1],
-          [9, 1],
-          [5, 2],
-          [14, 2],
-          [12, 2],
-          [4, 2],
-          [6, 2]
+          [
+            13,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            17,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            7,
+            2
+          ]
         ]
       ],
       "explanation": "**Distractors:** with `@classmethod`, Python passes the class as the first argument, so `BasicRec.pack_to_file(record)` would bind the class to `record` and the real record to nothing: `TypeError: BasicRec.pack_to_file() takes 1 positional argument but 2 were given`. `unpack` always returns a **tuple**; without `[0]`, `get_record_length` returns `(9,)` and `reader.read(record_length)` in `_load` fails with `TypeError: argument should be integer or None, not 'tuple'`. `pack_string(record)` passes the record object instead of its text: `bytes(record, \"utf-8\")` raises `TypeError: encoding without a string argument`. `split(\",\")` uses the wrong separator: `\"exp1:[1, 2]\"` becomes `\"exp1:[1\"` and `\" 2]\"`, so the record silently gets the name `exp1:[1` and only the measurement 2 (with three or more measurements, unpacking into two names fails with `ValueError: too many values to unpack`). **Order:** each `@staticmethod` line belongs directly above a `def` (the three identical lines are interchangeable). Inside `unpack_from_file` each line uses the result of the one before: string → name and measurement text → text without brackets → list of integers → record. `int(v)` accepts the leading space in `\" 2\"`. **Design:** the database does not know the record type; \"records must know how to pack and unpack themselves\" *(Book, Sec. 18.2, p. 168)*. The methods are static: \"they're part of the class but don't require an object to work\" *(p. 168)*; `unpack_from_file` even has to work when there is no object yet, because it creates one. `FileBackedDatabase` only stores the class (`self._record_cls`) and calls these methods on it. **Lecture vs. book:** the book's `Experiment.pack`/`unpack` store fixed-length text records with null bytes `\\0` between the fields and pad them to `RECORD_LEN` *(pp. 168–169)*; the lecture reuses the length-prefixed binary strings of Ch. 17 instead, so records can have any length. Additional observation (not from slides or book): a record with no measurements (`name:[]`) cannot be loaded, because `\"\".split(\",\")` is `[\"\"]` and `int(\"\")` raises `ValueError`; and a name containing `:` breaks the `split(\":\")`, similar to the book's remark that its format cannot handle strings containing null bytes *(p. 168)*. *(Lecture: Week11/coding/record.py, lines 18–20 and 26–37.)*"

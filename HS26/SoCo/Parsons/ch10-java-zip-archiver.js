@@ -7,12 +7,7 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "java",
-      "prompt": "Reconstruct `ZIPArchiver.java` from Example 23 (Week 09) **exactly as in the lecture**. `Archiver` and `ZIPArchive` (a class whose constructor takes a `Path`) are given, as are the imports. The method `copyFiles` is left out; it is \"implemented\" exactly like `writeManifest`. Note: the lecture shows this class as an example of an override that the compiler rejects; reconstruct it anyway, the explanation discusses why it fails.",
-      "description": [
-        "`ZIPArchiver` is a child class of `Archiver`; its constructor takes only the source directory and passes it to the parent constructor",
-        "it overrides `backup()` so that it returns a new `ZIPArchive` for the source directory instead of a manifest",
-        "it implements the abstract step `writeManifest` with the same access level as in `Archiver`, but only refuses the operation by throwing an unchecked exception"
-      ],
+      "prompt": "In the following, you have scrambled lines from the Java class `ZIPArchiver` we have implemented for our file archiver (the method `copyFiles` is not part of the task). Reorder the lines to reconstruct the class as shown in the lecture.",
       "lines": [
         "public List<FileEntry> backup() {",
         "protected void writeManifest(String timestamp, List<FileEntry> manifest) {",
@@ -34,727 +29,331 @@ QUIZ.register({
       ],
       "solutions": [
         [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [16, 0]
+          [
+            3,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [16, 0]
+          [
+            3,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [13, 0]
+          [
+            3,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [13, 0]
+          [
+            3,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [16, 0]
+          [
+            3,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ],
         [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [5, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [11, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [16, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [16, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [13, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [16, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [5, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [13, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [11, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [13, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [5, 1],
-          [11, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [7, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [17, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [5, 0]
-        ],
-        [
-          [3, 0],
-          [6, 1],
-          [14, 2],
-          [16, 1],
-          [17, 1],
-          [10, 1],
-          [8, 2],
-          [13, 1],
-          [7, 1],
-          [2, 1],
-          [12, 2],
-          [11, 1],
-          [5, 0]
+          [
+            3,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            0
+          ]
         ]
       ],
-      "explanation": "**Why the lecture code does not compile:** javac reports \"`backup()` in `ZIPArchiver` cannot override `backup()` in `Archiver`\" (return type `ZIPArchive` is not compatible with `List<FileEntry>`) and, because of `@Override`, \"method does not override or implement a method from a supertype\" (both checked). An overriding method may only return the same type or a subtype of the parent's return type (covariant return types). This is the point of Example 23: a `ZIPArchiver` cannot be used wherever an `Archiver` is expected, which violates the **Liskov Substitution Principle** (\"it should be possible to replace objects in a program with objects of derived classes without breaking the program\", *Book, Glossary, p. 315*). Java detects this at compile time; the Python version `zip_backup.py` runs and fails only at the caller (`TypeError: object of type 'ZIPArchive' has no len()`, see the L09 note). **Distractors:** `public List<FileEntry> backup()` is the parent's signature, but the description asks for a `ZIPArchive`, and `return new ZIPArchive(...)` in a method returning `List<FileEntry>` would not compile either. `new ZIPArchive(sourceDir)`: `sourceDir` is a parameter of the constructor and does not exist inside `backup()` (\"cannot find symbol\", checked); the source directory is stored in the parent's `protected Path sourcePath`, which matches `ZIPArchive(Path)`. `return new UnsupportedOperationException();` creates the exception but returns it from a `void` method (\"incompatible types: unexpected return value\", checked); an exception must be **thrown**. `private void writeManifest(...)` assigns weaker access than `protected` in `Archiver` and cannot override it (checked). **Order:** the constructor comes first (description), then `backup`, then `writeManifest`; each `@Override` directly precedes its method. The two `@Override` lines and the four lines `}` are interchangeable. Additional explanation (not from slides or book): `UnsupportedOperationException` is a `RuntimeException`, i.e. unchecked, so it needs no `throws` clause; implementing an abstract step only to refuse it is another sign that `ZIPArchiver` does not really fulfil the `Archiver` contract. *(Lecture: Week09/coding/java/archiver/ZIPArchiver.java, lines 5–21 and 27; `copyFiles`, lines 22–25, is left out.)*"
+      "explanation": "**Why the lecture code does not compile:** javac reports \"`backup()` in `ZIPArchiver` cannot override `backup()` in `Archiver`\" (return type `ZIPArchive` is not compatible with `List<FileEntry>`) and, because of `@Override`, \"method does not override or implement a method from a supertype\" (both checked). An overriding method may only return the same type or a subtype of the parent's return type (covariant return types). This is the point of Example 23: a `ZIPArchiver` cannot be used wherever an `Archiver` is expected, which violates the **Liskov Substitution Principle** (\"it should be possible to replace objects in a program with objects of derived classes without breaking the program\", *Book, Glossary, p. 315*). Java detects this at compile time; the Python version `zip_backup.py` runs and fails only at the caller (`TypeError: object of type 'ZIPArchive' has no len()`, see the L09 note). **Distractors:** `public List<FileEntry> backup()` is the parent's signature, but the lecture's `ZIPArchiver` returns a `ZIPArchive`, and `return new ZIPArchive(...)` in a method returning `List<FileEntry>` would not compile either. `new ZIPArchive(sourceDir)`: `sourceDir` is a parameter of the constructor and does not exist inside `backup()` (\"cannot find symbol\", checked); the source directory is stored in the parent's `protected Path sourcePath`, which matches `ZIPArchive(Path)`. `return new UnsupportedOperationException();` creates the exception but returns it from a `void` method (\"incompatible types: unexpected return value\", checked); an exception must be **thrown**. `private void writeManifest(...)` assigns weaker access than `protected` in `Archiver` and cannot override it (checked). **Order:** the lecture code has the constructor, then `backup`, then `writeManifest` (any member order is accepted); each `@Override` directly precedes its method. The two `@Override` lines and the four lines `}` are interchangeable. Additional explanation (not from slides or book): `UnsupportedOperationException` is a `RuntimeException`, i.e. unchecked, so it needs no `throws` clause; implementing an abstract step only to refuse it is another sign that `ZIPArchiver` does not really fulfil the `Archiver` contract. *(Lecture: Week09/coding/java/archiver/ZIPArchiver.java, lines 5–21 and 27; `copyFiles`, lines 22–25, is left out.)*"
     }
   ]
 });

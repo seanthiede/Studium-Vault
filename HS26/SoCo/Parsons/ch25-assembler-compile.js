@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the methods `_compile` and `_combine` of our `Assembler` from the lecture (`Week12/coding/assembler.py`). `OPS` maps every instruction name to its op code and operand format, e.g. `\"add\": {\"code\": 0x6, \"fmt\": \"rr\"}`; `OP_SHIFT = 8`. The helpers `_reg(token)` (turns `R2` into `2`) and `_val(token, labels)` (returns `int(token)` for a number such as `99`; if that raises `ValueError`, the token is a label such as `loop` and its address from `labels` is returned) exist. Shortened: the branch for the format `r-` and the `assert` in `_combine` are left out.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`_compile(instruction, labels)` splits an instruction such as `add R0 R2` into tokens, takes the instruction name from the first token and **then** the list of operands from the remaining tokens, and looks up the operand format and the op code in `OPS`",
-        "depending on the format (`--`, `rr`, `rv`, checked in this order) it combines op code and operands into one number in which the **op code is the lowest byte**, the first operand the next byte and the second operand the byte above that, exactly as the VM's `fetch` unpacks it",
-        "`_combine(*args)` builds that number from its arguments, starting from 0: for each argument it first makes room for one byte and then puts the argument into that byte; the methods appear in the order `_compile`, `_combine`"
+        "defines the method `_compile` of our `Assembler`, which turns one assembly instruction into a number",
+        "defines the helper `_combine`, which packs the op code and the operands into that number"
       ],
       "lines": [
         "result |= a",
@@ -35,27 +34,305 @@ QUIZ.register({
         "result = 0",
         "return self._combine(code)"
       ],
-      "solution": [
-        [13, 0],
-        [7, 1],
-        [6, 2],
-        [11, 2],
-        [16, 2],
-        [2, 2],
-        [14, 2],
-        [20, 3],
-        [10, 2],
-        [17, 3],
-        [18, 2],
-        [5, 3],
-        [4, 1],
-        [19, 2],
-        [8, 2],
-        [15, 3],
-        [1, 3],
-        [12, 2]
+      "solutions": [
+        [
+          [
+            13,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            12,
+            2
+          ]
+        ],
+        [
+          [
+            13,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            12,
+            2
+          ]
+        ],
+        [
+          [
+            13,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            12,
+            2
+          ]
+        ],
+        [
+          [
+            13,
+            0
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            11,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            20,
+            3
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            5,
+            3
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            17,
+            3
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            19,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            15,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            12,
+            2
+          ]
+        ]
       ],
-      "explanation": "**Distractors:** `self._combine(code, self._reg(args[0]), self._reg(args[1]))` lists the parts in reading order. Because `_combine` shifts everything it already has up by one byte for each new argument, the **last** argument ends up in the lowest byte. With this line `add R0 R2` would become `0x060002`, and the VM would read op code 2 (`ldc`) with operands 0 and 6, i.e. `ldc R0 6`. The correct call passes the parts in reverse: second operand, first operand, op code, giving `0x020006`, which is exactly the word next to `add R0 R2` on the lecture slide, whose columns are labelled arg1 | arg0 | op code (Week 12, slide 5; also *Book, Sec. 25.3, p. 250*). `args = tokens[1]` makes `args` the string `\"R0\"` instead of the list `[\"R0\", \"R2\"]`, so `args[0]` would be `\"R\"` and `args[1]` would be `\"0\"`; the slice `tokens[1:]` keeps all operands as a list. **Order and indentation:** `tokens` → `op` → `args` → `fmt, code`: `fmt, code` needs `op`, both need `tokens`; `op` before `args` is fixed by the description (the lecture writes them as two lines, the book as one: `op, args = tokens[0], tokens[1:]`). `if fmt == \"--\":` must be the first branch (only the first one can be `if`); the `elif` order follows the description. Each `return` is at level 3 under its condition: `--` has no operands, `rr` has two registers, `rv` a register and a value (`ldc R0 99`, `bne R2 loop`). In `_combine`, `result = 0` comes first, and inside the loop the shift must come **before** the `|=`: shifting after the OR would leave the lowest byte 0, so no instruction would have a valid op code. Shifting right (`>>=`) instead would be the VM's `fetch` direction and would push every earlier byte out. `return result` is at level 2, after the loop. **Design:** \"Combining op codes and operands into a single value is the reverse of the unpacking done by the virtual machine\" *(Book, Sec. 25.3, p. 250)*: the VM masks the lowest byte with `& OP_MASK` and then shifts right, the assembler shifts left and inserts with `|`. *(Week12/coding/assembler.py:39–63. Same logic as the book, Sec. 25.3, pp. 249–250; differences in the book: `op, args` on one line, labels written as `@loop`, and the `return` statements spread over several lines.)*"
+      "explanation": "**Distractors:** `self._combine(code, self._reg(args[0]), self._reg(args[1]))` lists the parts in reading order. Because `_combine` shifts everything it already has up by one byte for each new argument, the **last** argument ends up in the lowest byte. With this line `add R0 R2` would become `0x060002`, and the VM would read op code 2 (`ldc`) with operands 0 and 6, i.e. `ldc R0 6`. The correct call passes the parts in reverse: second operand, first operand, op code, giving `0x020006`, which is exactly the word next to `add R0 R2` on the lecture slide, whose columns are labelled arg1 | arg0 | op code (Week 12, slide 5; also *Book, Sec. 25.3, p. 250*). `args = tokens[1]` makes `args` the string `\"R0\"` instead of the list `[\"R0\", \"R2\"]`, so `args[0]` would be `\"R\"` and `args[1]` would be `\"0\"`; the slice `tokens[1:]` keeps all operands as a list. **Order and indentation:** `tokens` → `op` → `args` → `fmt, code`: `fmt, code` needs `op`, both need `tokens`; `op` and `args` are accepted in either order (the lecture writes them as two lines, the book as one: `op, args = tokens[0], tokens[1:]`). `if fmt == \"--\":` must be the first branch (only the first one can be `if`); the two `elif` branches are accepted in either order. Each `return` is at level 3 under its condition: `--` has no operands, `rr` has two registers, `rv` a register and a value (`ldc R0 99`, `bne R2 loop`). In `_combine`, `result = 0` comes first, and inside the loop the shift must come **before** the `|=`: shifting after the OR would leave the lowest byte 0, so no instruction would have a valid op code. Shifting right (`>>=`) instead would be the VM's `fetch` direction and would push every earlier byte out. `return result` is at level 2, after the loop. **Design:** \"Combining op codes and operands into a single value is the reverse of the unpacking done by the virtual machine\" *(Book, Sec. 25.3, p. 250)*: the VM masks the lowest byte with `& OP_MASK` and then shifts right, the assembler shifts left and inserts with `|`. *(Week12/coding/assembler.py:39–63. Same logic as the book, Sec. 25.3, pp. 249–250; differences in the book: `op, args` on one line, labels written as `@loop`, and the `return` statements spread over several lines.)*"
     }
   ]
 });

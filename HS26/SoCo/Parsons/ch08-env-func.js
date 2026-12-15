@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the helper functions for the call stack and the definition of functions in our interpreter. `envs` is a list of dictionaries (stack frames); the global frame is `envs[0]`.",
+      "prompt": "In the following, you have scrambled lines of Python code that:",
       "description": [
-        "`env_get` checks that the name is a string and searches the frames from the most recent to the oldest (dynamic scoping); it returns the first value found and fails with `Unknown name` if no frame contains the name",
-        "`env_set` stores the value in the current (most recent) frame",
-        "`do_func` checks that it got exactly two arguments, reads first the parameter list and then the body, and returns the function value `[\"func\", params, body]`"
+        "define `env_get` and `env_set`, which read and write variables on the call stack `envs` (dynamic scoping)",
+        "define `do_func`, which creates a function value"
       ],
       "lines": [
         "def do_func(envs, args):",
@@ -112,6 +111,60 @@ QUIZ.register({
             1
           ],
           [
+            7,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            11,
+            1
+          ],
+          [
             1,
             0
           ],
@@ -125,6 +178,60 @@ QUIZ.register({
           ],
           [
             13,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
             1
           ],
           [
@@ -204,6 +311,60 @@ QUIZ.register({
             1
           ],
           [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            8,
+            1
+          ]
+        ],
+        [
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
             1,
             0
           ],
@@ -217,6 +378,60 @@ QUIZ.register({
           ],
           [
             13,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        [
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
             1
           ],
           [
@@ -312,11 +527,119 @@ QUIZ.register({
             1
           ],
           [
+            13,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
             12,
             1
           ],
           [
             13,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            7,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            10,
+            3
+          ],
+          [
+            11,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            12,
             1
           ],
           [

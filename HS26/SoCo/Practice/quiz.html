@@ -11,9 +11,12 @@
     Practice/data/weekNN.js     weekly practice                 "kind": "week"
     PracticeExams/examNN.js     full practice exams             "kind": "exam"
     Parsons/<name>.js           one Parsons problem per file    "kind": "parsons"
-  PracticeExams/ and Parsons/ each need an index.js that lists their files:
+    ParsonsLong/<name>.js       whole-file Parsons problems     "kind": "parsons"  (tab "ParsonsLong")
+  PracticeExams/, Parsons/ and ParsonsLong/ each need an index.js that lists their files:
     QUIZ.index("exams",   [ { "file": "exam01.js", "title": "Practice Exam 1" } ]);
     QUIZ.index("parsons", [ { "file": "ch02-call-find.js", "title": "Ch. 2: call() and find()" } ]);
+    QUIZ.index("parsonslong", [ { "file": "w01-shapes.js", "title": "W01: shapes.py (Python, 30 lines)" } ]);
+  Parsons grading: lines with identical text are interchangeable (compared by text, not by number).
 
   Every data file calls QUIZ.register({...}) exactly once.
   Exam files additionally have "durationMinutes": 90 and give every question its "points".
@@ -134,6 +137,7 @@
     <button data-mode="weeks">Weeks</button>
     <button data-mode="exams">Practice exams</button>
     <button data-mode="parsons">Parsons</button>
+    <button data-mode="parsonslong">ParsonsLong</button>
   </div>
   <button class="primary" id="load">Load</button>
   <span id="examBar">
@@ -153,12 +157,13 @@
 "use strict";
 const QUIZ = {
   registered: [],
-  indexes: { exams: null, parsons: null },
+  indexes: { exams: null, parsons: null, parsonslong: null },
   register(data) { this.registered.push(data); },
   index(name, list) { this.indexes[name] = Array.isArray(list) ? list : []; }
 };
 const EXAMS_DIR = "../PracticeExams/";
 const PARSONS_DIR = "../Parsons/";
+const PARSONS_LONG_DIR = "../ParsonsLong/";
 const WEEKS = ["demo", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"];
 const questionStates = [];
 
@@ -234,22 +239,25 @@ function renderPicker() {
     const saved = storageGet("soco-quiz-exam", list[0].file);
     list.forEach(entry => picker.append(pickerOption("radio", "exam", entry.file, entry.title || entry.file, entry.file === saved)));
   } else {
-    const list = QUIZ.indexes.parsons || [];
-    if (!list.length) { picker.append(el("span", { class: "hint" }, "No Parsons problems yet (Parsons/index.js is missing or empty).")); return; }
-    const saved = storageGet("soco-quiz-parsons", []);
+    const long = mode === "parsonslong";
+    const list = (long ? QUIZ.indexes.parsonslong : QUIZ.indexes.parsons) || [];
+    const key = long ? "soco-quiz-parsonslong" : "soco-quiz-parsons";
+    const label = long ? "ParsonsLong" : "Parsons";
+    if (!list.length) { picker.append(el("span", { class: "hint" }, `No ${label} problems yet (${label}/index.js is missing or empty).`)); return; }
+    const saved = storageGet(key, []);
     const toggleButton = el("button", { class: "picker-toggle" });
     const allButton = el("button", {}, "All");
     const noneButton = el("button", {}, "None");
     const updateToggle = () => {
-      const collapsed = storageGet("soco-quiz-parsons-collapsed", false);
+      const collapsed = storageGet(key + "-collapsed", false);
       const selectedCount = picker.querySelectorAll("input:checked").length;
       picker.classList.toggle("collapsed", collapsed);
       toggleButton.textContent = collapsed
-        ? `▸ Show Parsons list (${selectedCount} of ${list.length} selected)`
-        : "▾ Hide Parsons list";
+        ? `▸ Show ${label} list (${selectedCount} of ${list.length} selected)`
+        : `▾ Hide ${label} list`;
     };
     toggleButton.onclick = () => {
-      storageSet("soco-quiz-parsons-collapsed", !storageGet("soco-quiz-parsons-collapsed", false));
+      storageSet(key + "-collapsed", !storageGet(key + "-collapsed", false));
       updateToggle();
     };
     allButton.onclick = () => picker.querySelectorAll("input").forEach(box => { box.checked = true; });
@@ -269,6 +277,9 @@ async function loadSelected() {
   } else if (mode === "exams") {
     storageSet("soco-quiz-exam", selected[0]);
     files = selected.slice(0, 1).map(file => EXAMS_DIR + file);
+  } else if (mode === "parsonslong") {
+    storageSet("soco-quiz-parsonslong", selected);
+    files = selected.map(file => PARSONS_LONG_DIR + file);
   } else {
     storageSet("soco-quiz-parsons", selected);
     files = selected.map(file => PARSONS_DIR + file);
@@ -292,6 +303,7 @@ async function loadSelected() {
 async function init() {
   await loadScript(EXAMS_DIR + "index.js?t=" + Date.now());
   await loadScript(PARSONS_DIR + "index.js?t=" + Date.now());
+  await loadScript(PARSONS_LONG_DIR + "index.js?t=" + Date.now());
   document.querySelectorAll(".tabs button").forEach(button => {
     button.onclick = () => { mode = button.dataset.mode; storageSet("soco-quiz-mode", mode); renderPicker(); };
   });
@@ -556,10 +568,11 @@ function renderParsons(question, week, number) {
   state.check = () => {
     state.clearMarks();
     const placed = [...answer.querySelectorAll(".pline")];
-    const attempt = placed.map(node => [Number(node.dataset.line), Number(node.dataset.indent)]);
+    const canon = n => question.lines.indexOf(question.lines[n - 1]) + 1;
+    const attempt = placed.map(node => [canon(Number(node.dataset.line)), Number(node.dataset.indent)]);
     let best = null;
     for (const solution of solutions) {
-      const grading = gradeAgainst(attempt, solution, gradeIndent);
+      const grading = gradeAgainst(attempt, solution.map(([line, indent]) => [canon(line), indent]), gradeIndent);
       if (!best || grading.score > best.score) best = grading;
     }
     placed.forEach((node, index) => {

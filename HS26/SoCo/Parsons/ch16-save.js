@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the function `save` from `persistence.py` (Week 09) and the lines of the script that use it. Our persistence format stores each atomic value on its own line as `type:value`.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`save(writer, thing)` writes a boolean, an integer or a float as one line `type:value` to `writer` (a boolean must be written as `bool:True` or `bool:False`)",
-        "a list is written as a line `list:<number of elements>`, followed by every element, each saved with the same function (so nested lists work too)",
-        "after the function, the script creates the list `[False, 3.14, 7]` and saves it to the file `output.txt`"
+        "defines a function `save` that writes booleans, integers, floats and (nested) lists to a writer",
+        "saves the list `[False, 3.14, 7]` to the file `output.txt`"
       ],
       "lines": [
         "print(f\"int:{thing}\", file=writer)",
@@ -35,100 +34,352 @@ QUIZ.register({
       ],
       "solutions": [
         [
-          [6, 0],
-          [9, 1],
-          [18, 2],
-          [16, 1],
-          [1, 2],
-          [13, 1],
-          [5, 2],
-          [17, 1],
-          [8, 2],
-          [12, 2],
-          [7, 3],
-          [15, 0],
-          [11, 0],
-          [3, 1]
+          [
+            6,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            3,
+            1
+          ]
         ],
         [
-          [6, 0],
-          [9, 1],
-          [18, 2],
-          [16, 1],
-          [1, 2],
-          [17, 1],
-          [8, 2],
-          [12, 2],
-          [7, 3],
-          [13, 1],
-          [5, 2],
-          [15, 0],
-          [11, 0],
-          [3, 1]
+          [
+            6,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            3,
+            1
+          ]
         ],
         [
-          [6, 0],
-          [9, 1],
-          [18, 2],
-          [13, 1],
-          [5, 2],
-          [16, 1],
-          [1, 2],
-          [17, 1],
-          [8, 2],
-          [12, 2],
-          [7, 3],
-          [15, 0],
-          [11, 0],
-          [3, 1]
+          [
+            6,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            3,
+            1
+          ]
         ],
         [
-          [6, 0],
-          [9, 1],
-          [18, 2],
-          [13, 1],
-          [5, 2],
-          [17, 1],
-          [8, 2],
-          [12, 2],
-          [7, 3],
-          [16, 1],
-          [1, 2],
-          [15, 0],
-          [11, 0],
-          [3, 1]
+          [
+            6,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            3,
+            1
+          ]
         ],
         [
-          [6, 0],
-          [9, 1],
-          [18, 2],
-          [17, 1],
-          [8, 2],
-          [12, 2],
-          [7, 3],
-          [16, 1],
-          [1, 2],
-          [13, 1],
-          [5, 2],
-          [15, 0],
-          [11, 0],
-          [3, 1]
+          [
+            6,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            3,
+            1
+          ]
         ],
         [
-          [6, 0],
-          [9, 1],
-          [18, 2],
-          [17, 1],
-          [8, 2],
-          [12, 2],
-          [7, 3],
-          [13, 1],
-          [5, 2],
-          [16, 1],
-          [1, 2],
-          [15, 0],
-          [11, 0],
-          [3, 1]
+          [
+            6,
+            0
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            18,
+            2
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            7,
+            3
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            5,
+            2
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            15,
+            0
+          ],
+          [
+            11,
+            0
+          ],
+          [
+            3,
+            1
+          ]
         ]
       ],
       "explanation": "**Distractors:** `if isinstance(thing, int):` as the first test breaks booleans: in Python `bool` is a subclass of `int` (`isinstance(True, int)` is `True`), so `False` would be written as `int:False`, and loading would call `int(\"False\")` → `ValueError`. The book also tests `bool` first *(Book, Sec. 16.1, p. 146)*. `print(f\"list:{thing}\", ...)` writes the whole list as text (`list:[False, 3.14, 7]`) instead of its length; `load` needs the **number** of elements to know how many lines belong to the list. `save(writer, thing)` calls `save` again with the same list instead of the element: endless recursion → `RecursionError`. `open(\"output.txt\", \"r\")` opens the file for reading: it fails if the file does not exist, and writing to it raises `io.UnsupportedOperation: not writable`. **Order and indentation:** `if isinstance(thing, bool):` must come first; the `int`, `float` and `list` branches are disjoint once booleans are handled, so they may appear in any order (6 valid orders; the lecture uses int, float, list, the book bool, float, int, list). In the list branch, the header line comes **before** the loop, and the recursive call is inside the loop (level 3): \"Each recursive call advances the input or output stream by precisely as many lines as it needs to\" *(Book, Sec. 16.1, p. 147)*. `in_memory_data` must exist before the `with` block that saves it. The script writes `list:3`, `bool:False`, `float:3.14`, `int:7`. **Lecture vs. book:** the book ends the chain with `else: raise ValueError(f\"unknown type of thing {type(thing)}\")` *(p. 146)*; the lecture version has no `else` and silently skips unsupported types such as strings. *(Lecture: Week09/coding/persistence.py, lines 1–14 and 38–41.)*"

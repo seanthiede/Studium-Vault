@@ -7,11 +7,10 @@ QUIZ.register({
       "type": "parsons",
       "points": 15,
       "language": "python",
-      "prompt": "Reconstruct the base class `Database` (`database.py`, Week 11) and the in-memory key-value store `DictDatabase` (`dict_database.py`), written here in one file and without docstrings. A record class such as `BasicRec` provides a static method `key(record)` that can be passed as `key_func`.",
+      "prompt": "In the following, you have scrambled lines of code for a Python program that:",
       "description": [
-        "`Database` inherits from `ABC`; it stores the function that computes a record's key, and its `add` and `get` only signal that a child class has to implement them",
-        "`DictDatabase` extends `Database` and keeps all records in a dictionary; `add` stores a record under the key computed by the stored function",
-        "`get` returns the record for a key, or `None` if there is none; both classes define their methods in the order constructor, `add`, `get`"
+        "defines an abstract base class `Database` for key-value stores",
+        "defines `DictDatabase`, a child class that keeps the records in a dictionary in memory"
       ],
       "lines": [
         "def get(self, key):",
@@ -37,308 +36,564 @@ QUIZ.register({
       ],
       "solutions": [
         [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [6, 2],
-          [12, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ]
         ],
         [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [6, 2],
-          [12, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ]
         ],
         [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [6, 2],
-          [12, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ]
         ],
         [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [6, 2],
-          [12, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ]
         ],
         [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [6, 2],
-          [12, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ]
         ],
         [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [6, 2],
-          [12, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ]
         ],
         [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [6, 2],
-          [12, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ]
         ],
         [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [6, 2],
-          [12, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [12, 2],
-          [6, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [12, 2],
-          [6, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [12, 2],
-          [6, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [1, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [12, 2],
-          [6, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [15, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [12, 2],
-          [6, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [5, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [12, 2],
-          [6, 2],
-          [7, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [11, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [19, 1],
-          [12, 2],
-          [6, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
-        ],
-        [
-          [17, 0],
-          [13, 0],
-          [19, 1],
-          [8, 2],
-          [7, 1],
-          [20, 2],
-          [15, 1],
-          [14, 2],
-          [4, 0],
-          [11, 1],
-          [12, 2],
-          [6, 2],
-          [5, 1],
-          [9, 2],
-          [3, 2],
-          [1, 1],
-          [10, 2]
+          [
+            17,
+            0
+          ],
+          [
+            13,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            14,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            20,
+            2
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            3,
+            2
+          ]
         ]
       ],
       "explanation": "**Distractors:** `NotImplemented` is a special constant (returned by operators like `__eq__`), not an exception class; calling it raises `TypeError: 'NotImplementedType' object is not callable` instead of the intended `NotImplementedError`. `self._key_func(self, record)` treats the stored function like a method; a function stored in an **instance** attribute is not bound, so `BasicRec.key` receives two arguments: `TypeError: BasicRec.key() takes 1 positional argument but 2 were given`. `self._data[key]` raises `KeyError` for a missing key, but `get` must \"return record associated with key or None\" *(Book, Sec. 18.1, p. 165)*; `dict.get(key, None)` does that. **Order:** the import comes first, and `Database` must be defined before `DictDatabase` can inherit from it. In the constructor of `DictDatabase`, `super().__init__(key_func)` and `self._data = {}` are independent, so both orders are accepted (calling the parent constructor first is the usual convention). In `add`, `key` must be computed before it is used. **Design:** the database is not tied to one record type: \"we have to provide a function that takes a record and returns its key. We store that function in the Database object for later use\" *(p. 165)*. `Database(ABC)` has no `@abstractmethod`, so `Database(BasicRec.key)` can still be created; the `NotImplementedError` only appears when `add` or `get` is called (compare `Archiver` in Ch. 10, which uses `@abstractmethod`). **Lecture vs. book:** the book's in-memory class is called `JustDict` *(p. 166)*; the book later refactors the constructor to take the record class and calls `self._record_cls.key(record)` *(pp. 167–168)*, while the lecture keeps `key_func`. *(Lecture: Week11/coding/database.py, dict_database.py, lines 4–15.)*"
